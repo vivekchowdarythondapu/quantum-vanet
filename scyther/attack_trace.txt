@@ -1,0 +1,1 @@
+﻿claim	vanetqas,RSU	Secret_RSU2	Nr	[31mFail[0m	[at least 2 attacks]

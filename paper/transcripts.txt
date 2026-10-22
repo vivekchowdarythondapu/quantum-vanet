@@ -1,0 +1,60 @@
+======================================================================
+# PROOF 1: unit tests  (python -m pytest tests -q)
+======================================================================
+...........................................                              [100%]
+43 passed in 7.75s
+
+======================================================================
+# PROOF 2: attack suite  (python -m attack.attacks)
+======================================================================
+Attack                  Blocked   Detail
+----------------------------------------------------------------------------------
+Modification            YES       tampered message #3 rejected: True
+Forgery (hardened)      YES       forged signature without the pre-shared entangled register is rejected by the correlation check
+Impersonation           YES       attacker's register does not correlate with the victim's stored reference half
+Replay                  YES       duplicate (pid, round) pair with a consumed quantum state is rejected by the RSU replay cache
+Quantum measurement     YES       measured/resend register (outcome 01000101) fails the correlation check
+Quantum cloning         YES       measured clone is distinguishable from the original entangled register
+Entanglement hijacking  YES       attacker's pair does not correlate with the verifier's stored half
+Brute force             YES       search space 2^128 = 3.403e+38; tried 10000 candidates in 3.8 ms -> exhausted budget
+MITM                    YES       QBER clean=0.000 vs eavesdropped=0.169 (threshold 0.03) -> session discarded
+Identity privacy        YES       signatures expose only PIDs; identity mapping is TA-private and public keys are one-way digests
+Traceability (TA-only)  YES       TA traces PID-be06ab62a67b7320 -> OBU-3; unknown PID rejected
+----------------------------------------------------------------------------------
+11/11 attacks blocked
+
+======================================================================
+# PROOF 3: Scyther formal verification  (-r 3)
+======================================================================
+Running Scyther (max runs = 3) on vanetqas.spdl...
+Claim        Role     Result      Attacks
+------------------------------------------
+Secret                verified          0
+Secret                verified          0
+Secret                verified          0
+Commit                verified          0
+Alive                 verified          0
+Weakagree             verified          0
+Niagree               verified          0
+Nisynch               verified          0
+Secret                verified          0
+Commit                verified          0
+Alive                 verified          0
+Weakagree             verified          0
+Niagree               verified          0
+Nisynch               verified          0
+Secret                verified          0
+Secret                verified          0
+Secret                verified          0
+------------------------------------------
+17/17 claims verified (no attack found)
+
+======================================================================
+# PROOF 4: forgery finding (literal accepts / hardened rejects)
+======================================================================
+
+
+[1] LITERAL  Algorithm 4 (paper as written): forgery accepted = True
+[2] HARDENED (ours): forged signature accepted = False
+[3] HARDENED: honest signature accepted = True
+

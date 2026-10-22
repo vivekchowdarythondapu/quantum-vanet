@@ -1,0 +1,14 @@
+protocol mink2(A,B)
+{
+    role A
+    {
+        fresh n: Nonce;
+        send_1(A,B, {n}k(A,B));
+        claim(A,Secret,n);
+    }
+    role B
+    {
+        var n: Nonce;
+        recv_1(A,B,{n}k(A,B));
+    }
+}

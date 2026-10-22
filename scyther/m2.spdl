@@ -1,0 +1,21 @@
+protocol minkm2(A,B,C)
+{
+    role A
+    {
+        fresh n: Nonce;
+        send_1(A,B, {n}k(A,B));
+        send_2(A,C, {n}k(A,C));
+        claim(A,Secret,n);
+        claim(A,Secret,B);
+    }
+    role B
+    {
+        var n: Nonce;
+        recv_1(A,B,{n}k(A,B));
+    }
+    role C
+    {
+        var n: Nonce;
+        recv_2(A,C,{n}k(A,C));
+    }
+}

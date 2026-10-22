@@ -1,0 +1,21 @@
+protocol minkm1(A,B)
+{
+    usertype QuantumKey;
+    const sig: Function;
+    const agg: Function;
+    const qid: Function;
+    const ack: Function;
+
+    role A
+    {
+        fresh n: Nonce;
+        send_1(A,B, {n}k(A,B));
+        claim(A,Secret,n);
+        claim(A,Secret,B);
+    }
+    role B
+    {
+        var n: Nonce;
+        recv_1(A,B,{n}k(A,B));
+    }
+}

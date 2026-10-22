@@ -1,0 +1,2054 @@
+<scyther>
+  <state tracelength="7" id="1">
+    <broken>
+      <claim><const>Secret</const></claim>
+      <label><tuple><op1><const>vanetqas</const></op1><op2><const>RSU2</const></op2></tuple></label>
+    </broken>
+    <system>
+      <commandline>
+        <arg>C:\Users\tonda\OneDrive\Documents\Default Project\scyther\scyther-w32-v1.3.0\Scyther\scyther-w32.exe</arg>
+        <arg>--filter=vanetqas</arg>
+        <arg>-r</arg>
+        <arg>5</arg>
+        <arg>-x</arg>
+        <arg>-o</arg>
+        <arg>.\scyther\attack.xml</arg>
+        <arg>.\scyther\vanetqas.spdl</arg>
+      </commandline>
+      <match>0</match>
+      <initialknowledge>
+        <termlist>
+          <const>pk</const>
+          <const>sig</const>
+          <const>agg</const>
+          <const>qid</const>
+          <const>ack</const>
+          <const>Alice</const>
+          <const>Bob</const>
+          <const>Charlie</const>
+          <const>Dave</const>
+          <const>Eve</const>
+          <const>Simon</const>
+          <const>Pete</const>
+          <apply><function><const>sk</const></function><arg><const>Eve</const></arg></apply>
+          <apply><function><const>k</const></function><arg><tuple><op1><const>Alice</const></op1><op2><const>Eve</const></op2></tuple></arg></apply>
+          <apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply>
+          <apply><function><const>k</const></function><arg><tuple><op1><const>Charlie</const></op1><op2><const>Eve</const></op2></tuple></arg></apply>
+          <apply><function><const>k</const></function><arg><tuple><op1><const>Eve</const></op1><op2><const>Alice</const></op2></tuple></arg></apply>
+        </termlist>
+      </initialknowledge>
+      <inversekeys>
+      </inversekeys>
+      <inversekeyfunctions>
+        <keypair>
+          <const>sk</const>
+          <const>pk</const>
+        </keypair>
+      </inversekeyfunctions>
+      <protocol>
+        <name><const>vanetqas</const></name>
+        <role>
+          <rolename>TA</rolename>
+          <eventlist>
+            <event type="send" index="0">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>1</const></op2></tuple></label>
+              <from><var name="TA" free="true" /></from>
+              <to><var name="OBU" free="true" /></to>
+              <message><encrypt><op><tuple><op1><var name="Kir" free="true" /></op1><op2><tuple><op1><var name="Klink" free="true" /></op1><op2><tuple><op1><var name="Kv" free="true" /></op1><op2><tuple><op1><var name="Ni" free="true" /></op1><op2><apply><function><const>qid</const></function><arg><var name="OBU" free="true" /></arg></apply></op2></tuple></op2></tuple></op2></tuple></op2></tuple></op><key><apply><function><const>k</const></function><arg><tuple><op1><var name="TA" free="true" /></op1><op2><var name="OBU" free="true" /></op2></tuple></arg></apply></key></encrypt></message>
+            </event>
+            <event type="recv" index="1">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>2</const></op2></tuple></label>
+              <from><var name="OBU" free="true" /></from>
+              <to><var name="TA" free="true" /></to>
+              <message><encrypt><op><apply><function><const>ack</const></function><arg><var name="Ni" free="true" /></arg></apply></op><key><apply><function><const>k</const></function><arg><tuple><op1><var name="TA" free="true" /></op1><op2><var name="OBU" free="true" /></op2></tuple></arg></apply></key></encrypt></message>
+            </event>
+            <event type="send" index="2">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>3</const></op2></tuple></label>
+              <from><var name="TA" free="true" /></from>
+              <to><var name="RSU" free="true" /></to>
+              <message><encrypt><op><tuple><op1><var name="Klink" free="true" /></op1><op2><tuple><op1><var name="Krt" free="true" /></op1><op2><tuple><op1><var name="Kv" free="true" /></op1><op2><apply><function><const>qid</const></function><arg><var name="RSU" free="true" /></arg></apply></op2></tuple></op2></tuple></op2></tuple></op><key><apply><function><const>k</const></function><arg><tuple><op1><var name="TA" free="true" /></op1><op2><var name="RSU" free="true" /></op2></tuple></arg></apply></key></encrypt></message>
+            </event>
+            <event type="recv" index="3">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>5</const></op2></tuple></label>
+              <from><var name="RSU" free="true" /></from>
+              <to><var name="TA" free="true" /></to>
+              <message><encrypt><op><tuple><op1><apply><function><const>agg</const></function><arg><tuple><op1><var name="M" free="true" /></op1><op2><tuple><op1><var name="Nr" free="true" /></op1><op2><apply><function><const>qid</const></function><arg><var name="OBU" free="true" /></arg></apply></op2></tuple></op2></tuple></arg></apply></op1><op2><tuple><op1><var name="Nr" free="true" /></op1><op2><apply><function><const>qid</const></function><arg><var name="OBU" free="true" /></arg></apply></op2></tuple></op2></tuple></op><key><var name="Krt" free="true" /></key></encrypt></message>
+            </event>
+            <event type="send" index="4">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>6</const></op2></tuple></label>
+              <from><var name="TA" free="true" /></from>
+              <to><var name="RSU" free="true" /></to>
+              <message><encrypt><op><tuple><op1><var name="Nr" free="true" /></op1><op2><apply><function><const>qid</const></function><arg><var name="OBU" free="true" /></arg></apply></op2></tuple></op><key><var name="Krt" free="true" /></key></encrypt></message>
+            </event>
+            <event type="claim" index="5">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>TA1</const></op2></tuple></label>
+              <role><var name="TA" free="true" /></role>
+              <type><const>Secret</const></type>
+              <argument><var name="Ni" free="true" /></argument>
+            </event>
+            <event type="claim" index="6">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>TA2</const></op2></tuple></label>
+              <role><var name="TA" free="true" /></role>
+              <type><const>Secret</const></type>
+              <argument><var name="Kir" free="true" /></argument>
+            </event>
+            <event type="claim" index="7">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>TA3</const></op2></tuple></label>
+              <role><var name="TA" free="true" /></role>
+              <type><const>Secret</const></type>
+              <argument><var name="Nr" free="true" /></argument>
+            </event>
+          </eventlist>
+        </role>
+        <role>
+          <rolename>RSU</rolename>
+          <eventlist>
+            <event type="recv" index="0">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>3</const></op2></tuple></label>
+              <from><var name="TA" free="true" /></from>
+              <to><var name="RSU" free="true" /></to>
+              <message><encrypt><op><tuple><op1><var name="Klink" free="true" /></op1><op2><tuple><op1><var name="Krt" free="true" /></op1><op2><tuple><op1><var name="Kv" free="true" /></op1><op2><apply><function><const>qid</const></function><arg><var name="RSU" free="true" /></arg></apply></op2></tuple></op2></tuple></op2></tuple></op><key><apply><function><const>k</const></function><arg><tuple><op1><var name="TA" free="true" /></op1><op2><var name="RSU" free="true" /></op2></tuple></arg></apply></key></encrypt></message>
+            </event>
+            <event type="recv" index="1">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>4</const></op2></tuple></label>
+              <from><var name="OBU" free="true" /></from>
+              <to><var name="RSU" free="true" /></to>
+              <message><encrypt><op><tuple><op1><var name="M" free="true" /></op1><op2><tuple><op1><var name="Nr" free="true" /></op1><op2><tuple><op1><apply><function><const>qid</const></function><arg><var name="OBU" free="true" /></arg></apply></op1><op2><apply><function><const>sig</const></function><arg><tuple><op1><var name="OBU" free="true" /></op1><op2><var name="Nr" free="true" /></op2></tuple></arg></apply></op2></tuple></op2></tuple></op2></tuple></op><key><var name="Klink" free="true" /></key></encrypt></message>
+            </event>
+            <event type="claim" index="2">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>RSU1</const></op2></tuple></label>
+              <role><var name="RSU" free="true" /></role>
+              <type><const>Running</const></type>
+              <argument><tuple><op1><var name="OBU" free="true" /></op1><op2><var name="Nr" free="true" /></op2></tuple></argument>
+            </event>
+            <event type="claim" index="3">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>RSU2</const></op2></tuple></label>
+              <role><var name="RSU" free="true" /></role>
+              <type><const>Secret</const></type>
+              <argument><var name="Nr" free="true" /></argument>
+            </event>
+            <event type="send" index="4">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>5</const></op2></tuple></label>
+              <from><var name="RSU" free="true" /></from>
+              <to><var name="TA" free="true" /></to>
+              <message><encrypt><op><tuple><op1><apply><function><const>agg</const></function><arg><tuple><op1><var name="M" free="true" /></op1><op2><tuple><op1><var name="Nr" free="true" /></op1><op2><apply><function><const>qid</const></function><arg><var name="OBU" free="true" /></arg></apply></op2></tuple></op2></tuple></arg></apply></op1><op2><tuple><op1><var name="Nr" free="true" /></op1><op2><apply><function><const>qid</const></function><arg><var name="OBU" free="true" /></arg></apply></op2></tuple></op2></tuple></op><key><var name="Krt" free="true" /></key></encrypt></message>
+            </event>
+            <event type="recv" index="5">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>6</const></op2></tuple></label>
+              <from><var name="TA" free="true" /></from>
+              <to><var name="RSU" free="true" /></to>
+              <message><encrypt><op><tuple><op1><var name="Nr" free="true" /></op1><op2><apply><function><const>qid</const></function><arg><var name="OBU" free="true" /></arg></apply></op2></tuple></op><key><var name="Krt" free="true" /></key></encrypt></message>
+            </event>
+            <event type="send" index="6">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>7</const></op2></tuple></label>
+              <from><var name="RSU" free="true" /></from>
+              <to><var name="OBU" free="true" /></to>
+              <message><encrypt><op><tuple><op1><var name="Nr" free="true" /></op1><op2><apply><function><const>qid</const></function><arg><var name="OBU" free="true" /></arg></apply></op2></tuple></op><key><var name="Kv" free="true" /></key></encrypt></message>
+            </event>
+            <event type="claim" index="7">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>RSU3</const></op2></tuple></label>
+              <role><var name="RSU" free="true" /></role>
+              <type><const>Commit</const></type>
+              <argument><tuple><op1><var name="OBU" free="true" /></op1><op2><var name="Nr" free="true" /></op2></tuple></argument>
+            </event>
+            <event type="claim" index="8">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>RSU4</const></op2></tuple></label>
+              <role><var name="RSU" free="true" /></role>
+              <type><const>Alive</const></type>
+            </event>
+            <event type="claim" index="9">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>RSU5</const></op2></tuple></label>
+              <role><var name="RSU" free="true" /></role>
+              <type><const>Weakagree</const></type>
+            </event>
+            <event type="claim" index="10">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>RSU6</const></op2></tuple></label>
+              <role><var name="RSU" free="true" /></role>
+              <type><const>Niagree</const></type>
+            </event>
+            <event type="claim" index="11">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>RSU7</const></op2></tuple></label>
+              <role><var name="RSU" free="true" /></role>
+              <type><const>Nisynch</const></type>
+            </event>
+          </eventlist>
+        </role>
+        <role>
+          <rolename>OBU</rolename>
+          <eventlist>
+            <event type="recv" index="0">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>1</const></op2></tuple></label>
+              <from><var name="TA" free="true" /></from>
+              <to><var name="OBU" free="true" /></to>
+              <message><encrypt><op><tuple><op1><var name="Kir" free="true" /></op1><op2><tuple><op1><var name="Klink" free="true" /></op1><op2><tuple><op1><var name="Kv" free="true" /></op1><op2><tuple><op1><var name="Ni" free="true" /></op1><op2><apply><function><const>qid</const></function><arg><var name="OBU" free="true" /></arg></apply></op2></tuple></op2></tuple></op2></tuple></op2></tuple></op><key><apply><function><const>k</const></function><arg><tuple><op1><var name="TA" free="true" /></op1><op2><var name="OBU" free="true" /></op2></tuple></arg></apply></key></encrypt></message>
+            </event>
+            <event type="claim" index="1">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>OBU1</const></op2></tuple></label>
+              <role><var name="OBU" free="true" /></role>
+              <type><const>Secret</const></type>
+              <argument><var name="Ni" free="true" /></argument>
+            </event>
+            <event type="claim" index="2">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>OBU2</const></op2></tuple></label>
+              <role><var name="OBU" free="true" /></role>
+              <type><const>Secret</const></type>
+              <argument><var name="Kir" free="true" /></argument>
+            </event>
+            <event type="send" index="3">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>2</const></op2></tuple></label>
+              <from><var name="OBU" free="true" /></from>
+              <to><var name="TA" free="true" /></to>
+              <message><encrypt><op><apply><function><const>ack</const></function><arg><var name="Ni" free="true" /></arg></apply></op><key><apply><function><const>k</const></function><arg><tuple><op1><var name="TA" free="true" /></op1><op2><var name="OBU" free="true" /></op2></tuple></arg></apply></key></encrypt></message>
+            </event>
+            <event type="claim" index="4">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>OBU3</const></op2></tuple></label>
+              <role><var name="OBU" free="true" /></role>
+              <type><const>Running</const></type>
+              <argument><tuple><op1><var name="RSU" free="true" /></op1><op2><var name="Nr" free="true" /></op2></tuple></argument>
+            </event>
+            <event type="send" index="5">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>4</const></op2></tuple></label>
+              <from><var name="OBU" free="true" /></from>
+              <to><var name="RSU" free="true" /></to>
+              <message><encrypt><op><tuple><op1><var name="M" free="true" /></op1><op2><tuple><op1><var name="Nr" free="true" /></op1><op2><tuple><op1><apply><function><const>qid</const></function><arg><var name="OBU" free="true" /></arg></apply></op1><op2><apply><function><const>sig</const></function><arg><tuple><op1><var name="OBU" free="true" /></op1><op2><var name="Nr" free="true" /></op2></tuple></arg></apply></op2></tuple></op2></tuple></op2></tuple></op><key><var name="Klink" free="true" /></key></encrypt></message>
+            </event>
+            <event type="claim" index="6">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>OBU4</const></op2></tuple></label>
+              <role><var name="OBU" free="true" /></role>
+              <type><const>Secret</const></type>
+              <argument><var name="Nr" free="true" /></argument>
+            </event>
+            <event type="recv" index="7">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>7</const></op2></tuple></label>
+              <from><var name="RSU" free="true" /></from>
+              <to><var name="OBU" free="true" /></to>
+              <message><encrypt><op><tuple><op1><var name="Nr" free="true" /></op1><op2><apply><function><const>qid</const></function><arg><var name="OBU" free="true" /></arg></apply></op2></tuple></op><key><var name="Kv" free="true" /></key></encrypt></message>
+            </event>
+            <event type="claim" index="8">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>OBU5</const></op2></tuple></label>
+              <role><var name="OBU" free="true" /></role>
+              <type><const>Commit</const></type>
+              <argument><tuple><op1><var name="RSU" free="true" /></op1><op2><var name="Nr" free="true" /></op2></tuple></argument>
+            </event>
+            <event type="claim" index="9">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>OBU6</const></op2></tuple></label>
+              <role><var name="OBU" free="true" /></role>
+              <type><const>Alive</const></type>
+            </event>
+            <event type="claim" index="10">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>OBU7</const></op2></tuple></label>
+              <role><var name="OBU" free="true" /></role>
+              <type><const>Weakagree</const></type>
+            </event>
+            <event type="claim" index="11">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>OBU8</const></op2></tuple></label>
+              <role><var name="OBU" free="true" /></role>
+              <type><const>Niagree</const></type>
+            </event>
+            <event type="claim" index="12">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>OBU9</const></op2></tuple></label>
+              <role><var name="OBU" free="true" /></role>
+              <type><const>Nisynch</const></type>
+            </event>
+          </eventlist>
+        </role>
+      </protocol>
+      <untrusted>
+        <termlist>
+          <const>Eve</const>
+        </termlist>
+      </untrusted>
+    </system>
+    <variables>
+      <variable typeflaw="false" run="0">
+        <name>
+          <term>
+            <var name="KlinkV#0" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>QuantumKey</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Klink#2</const>
+          </term>
+          <type>
+            <termlist>
+              <const>QuantumKey</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+      <variable typeflaw="false" run="0">
+        <name>
+          <term>
+            <var name="KrtV#0" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>QuantumKey</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Krt#2</const>
+          </term>
+          <type>
+            <termlist>
+              <const>QuantumKey</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+      <variable typeflaw="false" run="0">
+        <name>
+          <term>
+            <var name="KvV#0" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>QuantumKey</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Kv#2</const>
+          </term>
+          <type>
+            <termlist>
+              <const>QuantumKey</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+      <variable typeflaw="false" run="0">
+        <name>
+          <term>
+            <var name="NrV#0" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>Nonce</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Nonce#11</const>
+          </term>
+          <type>
+            <termlist>
+              <const>Nonce</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+      <variable typeflaw="false" run="0">
+        <name>
+          <term>
+            <var name="MV#0" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>Nonce</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Nonce#10</const>
+          </term>
+          <type>
+            <termlist>
+              <const>Nonce</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+      <variable typeflaw="false" run="0">
+        <name>
+          <term>
+            <var name="TAV#0" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Bob</const>
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+      <variable typeflaw="false" run="0">
+        <name>
+          <term>
+            <var name="RSUV#0" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Charlie</const>
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+      <variable typeflaw="false" run="0">
+        <name>
+          <term>
+            <var name="OBUV#0" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Alice</const>
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+      <variable typeflaw="false" run="2">
+        <name>
+          <term>
+            <var name="NrV#2" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>Nonce</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Nonce#13</const>
+          </term>
+          <type>
+            <termlist>
+              <const>Nonce</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+      <variable typeflaw="false" run="2">
+        <name>
+          <term>
+            <var name="MV#2" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>Nonce</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Nonce#12</const>
+          </term>
+          <type>
+            <termlist>
+              <const>Nonce</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+      <variable typeflaw="false" run="2">
+        <name>
+          <term>
+            <var name="TAV#2" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Bob</const>
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+      <variable typeflaw="false" run="2">
+        <name>
+          <term>
+            <var name="RSUV#2" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Charlie</const>
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+      <variable typeflaw="false" run="2">
+        <name>
+          <term>
+            <var name="OBUV#2" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Eve</const>
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+    </variables>
+    <semitrace>
+      <run>
+        <runid>0</runid>
+        <protocol><const>vanetqas</const></protocol>
+        <rolename>RSU</rolename>
+        <roleagents>
+          <role>
+            <rolename>OBU</rolename>
+            <agent><const>Alice</const></agent>
+          </role>
+          <role>
+            <rolename>RSU</rolename>
+            <agent><const>Charlie</const></agent>
+          </role>
+          <role>
+            <rolename>TA</rolename>
+            <agent><const>Bob</const></agent>
+          </role>
+        </roleagents>
+        <variables>
+          <variable typeflaw="false" run="0">
+            <name>
+              <term>
+                <var name="MV#0" free="true" />
+              </term>
+              <type>
+                <termlist>
+                  <const>Nonce</const>
+                </termlist>
+              </type>
+            </name>
+            <substitution>
+              <term>
+                <const>Nonce#10</const>
+              </term>
+              <type>
+                <termlist>
+                  <const>Nonce</const>
+                </termlist>
+              </type>
+            </substitution>
+          </variable>
+          <variable typeflaw="false" run="0">
+            <name>
+              <term>
+                <var name="NrV#0" free="true" />
+              </term>
+              <type>
+                <termlist>
+                  <const>Nonce</const>
+                </termlist>
+              </type>
+            </name>
+            <substitution>
+              <term>
+                <const>Nonce#11</const>
+              </term>
+              <type>
+                <termlist>
+                  <const>Nonce</const>
+                </termlist>
+              </type>
+            </substitution>
+          </variable>
+          <variable typeflaw="false" run="0">
+            <name>
+              <term>
+                <var name="KvV#0" free="true" />
+              </term>
+              <type>
+                <termlist>
+                  <const>QuantumKey</const>
+                </termlist>
+              </type>
+            </name>
+            <substitution>
+              <term>
+                <const>Kv#2</const>
+              </term>
+              <type>
+                <termlist>
+                  <const>QuantumKey</const>
+                </termlist>
+              </type>
+            </substitution>
+          </variable>
+          <variable typeflaw="false" run="0">
+            <name>
+              <term>
+                <var name="KrtV#0" free="true" />
+              </term>
+              <type>
+                <termlist>
+                  <const>QuantumKey</const>
+                </termlist>
+              </type>
+            </name>
+            <substitution>
+              <term>
+                <const>Krt#2</const>
+              </term>
+              <type>
+                <termlist>
+                  <const>QuantumKey</const>
+                </termlist>
+              </type>
+            </substitution>
+          </variable>
+          <variable typeflaw="false" run="0">
+            <name>
+              <term>
+                <var name="KlinkV#0" free="true" />
+              </term>
+              <type>
+                <termlist>
+                  <const>QuantumKey</const>
+                </termlist>
+              </type>
+            </name>
+            <substitution>
+              <term>
+                <const>Klink#2</const>
+              </term>
+              <type>
+                <termlist>
+                  <const>QuantumKey</const>
+                </termlist>
+              </type>
+            </substitution>
+          </variable>
+        </variables>
+        <eventlist>
+          <event type="recv" index="0">
+            <label><tuple><op1><const>vanetqas</const></op1><op2><const>3</const></op2></tuple></label>
+            <from><const>Bob</const></from>
+            <to><const>Charlie</const></to>
+            <message><encrypt><op><tuple><op1><const>Klink#2</const></op1><op2><tuple><op1><const>Krt#2</const></op1><op2><tuple><op1><const>Kv#2</const></op1><op2><apply><function><const>qid</const></function><arg><const>Charlie</const></arg></apply></op2></tuple></op2></tuple></op2></tuple></op><key><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Charlie</const></op2></tuple></arg></apply></key></encrypt></message>
+              <follows>
+                <after run="2" index="2" />
+                <encrypt><op><tuple><op1><const>Klink#2</const></op1><op2><tuple><op1><const>Krt#2</const></op1><op2><tuple><op1><const>Kv#2</const></op1><op2><apply><function><const>qid</const></function><arg><const>Charlie</const></arg></apply></op2></tuple></op2></tuple></op2></tuple></op><key><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Charlie</const></op2></tuple></arg></apply></key></encrypt>
+              </follows>
+          </event>
+          <event type="recv" index="1">
+            <label><tuple><op1><const>vanetqas</const></op1><op2><const>4</const></op2></tuple></label>
+            <from><const>Alice</const></from>
+            <to><const>Charlie</const></to>
+            <message><encrypt><op><tuple><op1><const>Nonce#10</const></op1><op2><tuple><op1><const>Nonce#11</const></op1><op2><tuple><op1><apply><function><const>qid</const></function><arg><const>Alice</const></arg></apply></op1><op2><apply><function><const>sig</const></function><arg><tuple><op1><const>Alice</const></op1><op2><const>Nonce#11</const></op2></tuple></arg></apply></op2></tuple></op2></tuple></op2></tuple></op><key><const>Klink#2</const></key></encrypt></message>
+              <follows>
+                <after run="3" index="2" />
+                <encrypt><op><tuple><op1><const>Nonce#10</const></op1><op2><tuple><op1><const>Nonce#11</const></op1><op2><tuple><op1><apply><function><const>qid</const></function><arg><const>Alice</const></arg></apply></op1><op2><apply><function><const>sig</const></function><arg><tuple><op1><const>Alice</const></op1><op2><const>Nonce#11</const></op2></tuple></arg></apply></op2></tuple></op2></tuple></op2></tuple></op><key><const>Klink#2</const></key></encrypt>
+              </follows>
+          </event>
+          <event type="claim" index="2">
+            <label><tuple><op1><const>vanetqas</const></op1><op2><const>RSU1</const></op2></tuple></label>
+            <role><const>Charlie</const></role>
+            <type><const>Running</const></type>
+            <argument><tuple><op1><const>Alice</const></op1><op2><const>Nonce#11</const></op2></tuple></argument>
+          </event>
+          <event type="claim" index="3">
+            <label><tuple><op1><const>vanetqas</const></op1><op2><const>RSU2</const></op2></tuple></label>
+            <role><const>Charlie</const></role>
+            <type><const>Secret</const></type>
+            <argument><const>Nonce#11</const></argument>
+              <follows>
+                <unbound />
+                <const>Nonce#11</const>
+              </follows>
+          </event>
+        </eventlist>
+      </run>
+      <run>
+        <runid>1</runid>
+        <protocol intruder="true"><const> INTRUDER </const></protocol>
+        <rolename>I_M: Atomic message</rolename>
+        <roleagents>
+        </roleagents>
+        <variables>
+        </variables>
+        <eventlist>
+          <event type="send" index="0">
+            <message><tuple><op1><tuple><op1><tuple><op1><tuple><op1><const>Alice</const></op1><op2><const>ack</const></op2></tuple></op1><op2><tuple><op1><const>Charlie</const></op1><op2><const>Bob</const></op2></tuple></op2></tuple></op1><op2><tuple><op1><tuple><op1><const>sig</const></op1><op2><const>pk</const></op2></tuple></op1><op2><tuple><op1><const>qid</const></op1><op2><const>agg</const></op2></tuple></op2></tuple></op2></tuple></op1><op2><tuple><op1><tuple><op1><tuple><op1><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></op1><op2><apply><function><const>k</const></function><arg><tuple><op1><const>Alice</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></op2></tuple></op1><op2><tuple><op1><apply><function><const>k</const></function><arg><tuple><op1><const>Eve</const></op1><op2><const>Alice</const></op2></tuple></arg></apply></op1><op2><apply><function><const>k</const></function><arg><tuple><op1><const>Charlie</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></op2></tuple></op2></tuple></op1><op2><tuple><op1><tuple><op1><const>Eve</const></op1><op2><const>Dave</const></op2></tuple></op1><op2><tuple><op1><apply><function><const>sk</const></function><arg><const>Eve</const></arg></apply></op1><op2><tuple><op1><const>Simon</const></op1><op2><const>Pete</const></op2></tuple></op2></tuple></op2></tuple></op2></tuple></op2></tuple></message>
+          </event>
+        </eventlist>
+      </run>
+      <run>
+        <runid>2</runid>
+        <protocol untrustedrun="true"><const>vanetqas</const></protocol>
+        <rolename>TA</rolename>
+        <roleagents>
+          <role>
+            <rolename>OBU</rolename>
+            <agent><const>Eve</const></agent>
+          </role>
+          <role>
+            <rolename>RSU</rolename>
+            <agent><const>Charlie</const></agent>
+          </role>
+          <role>
+            <rolename>TA</rolename>
+            <agent><const>Bob</const></agent>
+          </role>
+        </roleagents>
+        <variables>
+          <variable typeflaw="false" run="2">
+            <name>
+              <term>
+                <var name="MV#2" free="true" />
+              </term>
+              <type>
+                <termlist>
+                  <const>Nonce</const>
+                </termlist>
+              </type>
+            </name>
+            <substitution>
+              <term>
+                <const>Nonce#12</const>
+              </term>
+              <type>
+                <termlist>
+                  <const>Nonce</const>
+                </termlist>
+              </type>
+            </substitution>
+          </variable>
+          <variable typeflaw="false" run="2">
+            <name>
+              <term>
+                <var name="NrV#2" free="true" />
+              </term>
+              <type>
+                <termlist>
+                  <const>Nonce</const>
+                </termlist>
+              </type>
+            </name>
+            <substitution>
+              <term>
+                <const>Nonce#13</const>
+              </term>
+              <type>
+                <termlist>
+                  <const>Nonce</const>
+                </termlist>
+              </type>
+            </substitution>
+          </variable>
+        </variables>
+        <eventlist>
+          <event type="send" index="0">
+            <label><tuple><op1><const>vanetqas</const></op1><op2><const>1</const></op2></tuple></label>
+            <from><const>Bob</const></from>
+            <to><const>Eve</const></to>
+            <message><encrypt><op><tuple><op1><const>Kir#2</const></op1><op2><tuple><op1><const>Klink#2</const></op1><op2><tuple><op1><const>Kv#2</const></op1><op2><tuple><op1><const>Ni#2</const></op1><op2><apply><function><const>qid</const></function><arg><const>Eve</const></arg></apply></op2></tuple></op2></tuple></op2></tuple></op2></tuple></op><key><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></key></encrypt></message>
+          </event>
+          <event type="recv" index="1">
+            <label><tuple><op1><const>vanetqas</const></op1><op2><const>2</const></op2></tuple></label>
+            <from><const>Eve</const></from>
+            <to><const>Bob</const></to>
+            <message><encrypt><op><apply><function><const>ack</const></function><arg><const>Ni#2</const></arg></apply></op><key><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></key></encrypt></message>
+              <follows>
+                <after run="4" index="2" />
+                <encrypt><op><apply><function><const>ack</const></function><arg><const>Ni#2</const></arg></apply></op><key><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></key></encrypt>
+              </follows>
+          </event>
+          <event type="send" index="2">
+            <label><tuple><op1><const>vanetqas</const></op1><op2><const>3</const></op2></tuple></label>
+            <from><const>Bob</const></from>
+            <to><const>Charlie</const></to>
+            <message><encrypt><op><tuple><op1><const>Klink#2</const></op1><op2><tuple><op1><const>Krt#2</const></op1><op2><tuple><op1><const>Kv#2</const></op1><op2><apply><function><const>qid</const></function><arg><const>Charlie</const></arg></apply></op2></tuple></op2></tuple></op2></tuple></op><key><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Charlie</const></op2></tuple></arg></apply></key></encrypt></message>
+          </event>
+        </eventlist>
+      </run>
+      <run>
+        <runid>3</runid>
+        <protocol intruder="true"><const> INTRUDER </const></protocol>
+        <rolename>I_E: Encrypt</rolename>
+        <roleagents>
+        </roleagents>
+        <variables>
+        </variables>
+        <eventlist>
+          <event type="recv" index="0">
+            <message><tuple><op1><const>Nonce#10</const></op1><op2><tuple><op1><const>Nonce#11</const></op1><op2><tuple><op1><apply><function><const>qid</const></function><arg><const>Alice</const></arg></apply></op1><op2><apply><function><const>sig</const></function><arg><tuple><op1><const>Alice</const></op1><op2><const>Nonce#11</const></op2></tuple></arg></apply></op2></tuple></op2></tuple></op2></tuple></message>
+              <follows>
+                <after run="7" index="2" />
+                <apply><function><const>sig</const></function><arg><tuple><op1><const>Alice</const></op1><op2><const>Nonce#11</const></op2></tuple></arg></apply>
+              </follows>
+              <follows>
+                <after run="6" index="2" />
+                <apply><function><const>qid</const></function><arg><const>Alice</const></arg></apply>
+              </follows>
+              <follows>
+                <unbound />
+                <const>Nonce#11</const>
+              </follows>
+              <follows>
+                <unbound />
+                <const>Nonce#10</const>
+              </follows>
+          </event>
+          <event type="recv" index="1">
+            <message><const>Klink#2</const></message>
+              <follows>
+                <after run="8" index="2" />
+                <const>Klink#2</const>
+              </follows>
+          </event>
+          <event type="send" index="2">
+            <message><encrypt><op><tuple><op1><const>Nonce#10</const></op1><op2><tuple><op1><const>Nonce#11</const></op1><op2><tuple><op1><apply><function><const>qid</const></function><arg><const>Alice</const></arg></apply></op1><op2><apply><function><const>sig</const></function><arg><tuple><op1><const>Alice</const></op1><op2><const>Nonce#11</const></op2></tuple></arg></apply></op2></tuple></op2></tuple></op2></tuple></op><key><const>Klink#2</const></key></encrypt></message>
+          </event>
+        </eventlist>
+      </run>
+      <run>
+        <runid>4</runid>
+        <protocol intruder="true"><const> INTRUDER </const></protocol>
+        <rolename>I_E: Encrypt</rolename>
+        <roleagents>
+        </roleagents>
+        <variables>
+        </variables>
+        <eventlist>
+          <event type="recv" index="0">
+            <message><apply><function><const>ack</const></function><arg><const>Ni#2</const></arg></apply></message>
+              <follows>
+                <after run="5" index="2" />
+                <apply><function><const>ack</const></function><arg><const>Ni#2</const></arg></apply>
+              </follows>
+          </event>
+          <event type="recv" index="1">
+            <message><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></message>
+              <follows>
+                <after run="1" index="0" />
+                <apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply>
+              </follows>
+          </event>
+          <event type="send" index="2">
+            <message><encrypt><op><apply><function><const>ack</const></function><arg><const>Ni#2</const></arg></apply></op><key><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></key></encrypt></message>
+          </event>
+        </eventlist>
+      </run>
+      <run>
+        <runid>5</runid>
+        <protocol intruder="true"><const> INTRUDER </const></protocol>
+        <rolename>I_E: Encrypt</rolename>
+        <roleagents>
+        </roleagents>
+        <variables>
+        </variables>
+        <eventlist>
+          <event type="recv" index="0">
+            <message><const>Ni#2</const></message>
+              <follows>
+                <after run="9" index="2" />
+                <const>Ni#2</const>
+              </follows>
+          </event>
+          <event type="recv" index="1">
+            <message><const>ack</const></message>
+              <follows>
+                <after run="1" index="0" />
+                <const>ack</const>
+              </follows>
+          </event>
+          <event type="send" index="2">
+            <message><apply><function><const>ack</const></function><arg><const>Ni#2</const></arg></apply></message>
+          </event>
+        </eventlist>
+      </run>
+      <run>
+        <runid>6</runid>
+        <protocol intruder="true"><const> INTRUDER </const></protocol>
+        <rolename>I_E: Encrypt</rolename>
+        <roleagents>
+        </roleagents>
+        <variables>
+        </variables>
+        <eventlist>
+          <event type="recv" index="0">
+            <message><const>Alice</const></message>
+              <follows>
+                <unbound />
+                <const>Alice</const>
+              </follows>
+          </event>
+          <event type="recv" index="1">
+            <message><const>qid</const></message>
+              <follows>
+                <after run="1" index="0" />
+                <const>qid</const>
+              </follows>
+          </event>
+          <event type="send" index="2">
+            <message><apply><function><const>qid</const></function><arg><const>Alice</const></arg></apply></message>
+          </event>
+        </eventlist>
+      </run>
+      <run>
+        <runid>7</runid>
+        <protocol intruder="true"><const> INTRUDER </const></protocol>
+        <rolename>I_E: Encrypt</rolename>
+        <roleagents>
+        </roleagents>
+        <variables>
+        </variables>
+        <eventlist>
+          <event type="recv" index="0">
+            <message><tuple><op1><const>Alice</const></op1><op2><const>Nonce#11</const></op2></tuple></message>
+              <follows>
+                <unbound />
+                <const>Nonce#11</const>
+              </follows>
+              <follows>
+                <unbound />
+                <const>Alice</const>
+              </follows>
+          </event>
+          <event type="recv" index="1">
+            <message><const>sig</const></message>
+              <follows>
+                <after run="1" index="0" />
+                <const>sig</const>
+              </follows>
+          </event>
+          <event type="send" index="2">
+            <message><apply><function><const>sig</const></function><arg><tuple><op1><const>Alice</const></op1><op2><const>Nonce#11</const></op2></tuple></arg></apply></message>
+          </event>
+        </eventlist>
+      </run>
+      <run>
+        <runid>8</runid>
+        <protocol intruder="true"><const> INTRUDER </const></protocol>
+        <rolename>I_D: Decrypt</rolename>
+        <roleagents>
+        </roleagents>
+        <variables>
+        </variables>
+        <eventlist>
+          <event type="recv" index="0">
+            <message><encrypt><op><tuple><op1><const>Kir#2</const></op1><op2><tuple><op1><const>Klink#2</const></op1><op2><tuple><op1><const>Kv#2</const></op1><op2><tuple><op1><const>Ni#2</const></op1><op2><apply><function><const>qid</const></function><arg><const>Eve</const></arg></apply></op2></tuple></op2></tuple></op2></tuple></op2></tuple></op><key><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></key></encrypt></message>
+              <follows>
+                <after run="2" index="0" />
+                <encrypt><op><tuple><op1><const>Kir#2</const></op1><op2><tuple><op1><const>Klink#2</const></op1><op2><tuple><op1><const>Kv#2</const></op1><op2><tuple><op1><const>Ni#2</const></op1><op2><apply><function><const>qid</const></function><arg><const>Eve</const></arg></apply></op2></tuple></op2></tuple></op2></tuple></op2></tuple></op><key><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></key></encrypt>
+              </follows>
+          </event>
+          <event type="recv" index="1">
+            <message><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></message>
+              <follows>
+                <after run="1" index="0" />
+                <apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply>
+              </follows>
+          </event>
+          <event type="send" index="2">
+            <message><tuple><op1><const>Kir#2</const></op1><op2><tuple><op1><const>Klink#2</const></op1><op2><tuple><op1><const>Kv#2</const></op1><op2><tuple><op1><const>Ni#2</const></op1><op2><apply><function><const>qid</const></function><arg><const>Eve</const></arg></apply></op2></tuple></op2></tuple></op2></tuple></op2></tuple></message>
+          </event>
+        </eventlist>
+      </run>
+      <run>
+        <runid>9</runid>
+        <protocol intruder="true"><const> INTRUDER </const></protocol>
+        <rolename>I_D: Decrypt</rolename>
+        <roleagents>
+        </roleagents>
+        <variables>
+        </variables>
+        <eventlist>
+          <event type="recv" index="0">
+            <message><encrypt><op><tuple><op1><const>Kir#2</const></op1><op2><tuple><op1><const>Klink#2</const></op1><op2><tuple><op1><const>Kv#2</const></op1><op2><tuple><op1><const>Ni#2</const></op1><op2><apply><function><const>qid</const></function><arg><const>Eve</const></arg></apply></op2></tuple></op2></tuple></op2></tuple></op2></tuple></op><key><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></key></encrypt></message>
+              <follows>
+                <after run="2" index="0" />
+                <encrypt><op><tuple><op1><const>Kir#2</const></op1><op2><tuple><op1><const>Klink#2</const></op1><op2><tuple><op1><const>Kv#2</const></op1><op2><tuple><op1><const>Ni#2</const></op1><op2><apply><function><const>qid</const></function><arg><const>Eve</const></arg></apply></op2></tuple></op2></tuple></op2></tuple></op2></tuple></op><key><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></key></encrypt>
+              </follows>
+          </event>
+          <event type="recv" index="1">
+            <message><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></message>
+              <follows>
+                <after run="1" index="0" />
+                <apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply>
+              </follows>
+          </event>
+          <event type="send" index="2">
+            <message><tuple><op1><const>Kir#2</const></op1><op2><tuple><op1><const>Klink#2</const></op1><op2><tuple><op1><const>Kv#2</const></op1><op2><tuple><op1><const>Ni#2</const></op1><op2><apply><function><const>qid</const></function><arg><const>Eve</const></arg></apply></op2></tuple></op2></tuple></op2></tuple></op2></tuple></message>
+          </event>
+        </eventlist>
+      </run>
+    </semitrace>
+  </state>
+  <state tracelength="7" id="2">
+    <broken>
+      <claim><const>Secret</const></claim>
+      <label><tuple><op1><const>vanetqas</const></op1><op2><const>RSU2</const></op2></tuple></label>
+    </broken>
+    <system>
+      <commandline>
+        <arg>C:\Users\tonda\OneDrive\Documents\Default Project\scyther\scyther-w32-v1.3.0\Scyther\scyther-w32.exe</arg>
+        <arg>--filter=vanetqas</arg>
+        <arg>-r</arg>
+        <arg>5</arg>
+        <arg>-x</arg>
+        <arg>-o</arg>
+        <arg>.\scyther\attack.xml</arg>
+        <arg>.\scyther\vanetqas.spdl</arg>
+      </commandline>
+      <match>0</match>
+      <initialknowledge>
+        <termlist>
+          <const>pk</const>
+          <const>sig</const>
+          <const>agg</const>
+          <const>qid</const>
+          <const>ack</const>
+          <const>Alice</const>
+          <const>Bob</const>
+          <const>Charlie</const>
+          <const>Dave</const>
+          <const>Eve</const>
+          <const>Simon</const>
+          <const>Pete</const>
+          <apply><function><const>sk</const></function><arg><const>Eve</const></arg></apply>
+          <apply><function><const>k</const></function><arg><tuple><op1><const>Alice</const></op1><op2><const>Eve</const></op2></tuple></arg></apply>
+          <apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply>
+          <apply><function><const>k</const></function><arg><tuple><op1><const>Charlie</const></op1><op2><const>Eve</const></op2></tuple></arg></apply>
+          <apply><function><const>k</const></function><arg><tuple><op1><const>Eve</const></op1><op2><const>Alice</const></op2></tuple></arg></apply>
+        </termlist>
+      </initialknowledge>
+      <inversekeys>
+      </inversekeys>
+      <inversekeyfunctions>
+        <keypair>
+          <const>sk</const>
+          <const>pk</const>
+        </keypair>
+      </inversekeyfunctions>
+      <protocol>
+        <name><const>vanetqas</const></name>
+        <role>
+          <rolename>TA</rolename>
+          <eventlist>
+            <event type="send" index="0">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>1</const></op2></tuple></label>
+              <from><var name="TA" free="true" /></from>
+              <to><var name="OBU" free="true" /></to>
+              <message><encrypt><op><tuple><op1><var name="Kir" free="true" /></op1><op2><tuple><op1><var name="Klink" free="true" /></op1><op2><tuple><op1><var name="Kv" free="true" /></op1><op2><tuple><op1><var name="Ni" free="true" /></op1><op2><apply><function><const>qid</const></function><arg><var name="OBU" free="true" /></arg></apply></op2></tuple></op2></tuple></op2></tuple></op2></tuple></op><key><apply><function><const>k</const></function><arg><tuple><op1><var name="TA" free="true" /></op1><op2><var name="OBU" free="true" /></op2></tuple></arg></apply></key></encrypt></message>
+            </event>
+            <event type="recv" index="1">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>2</const></op2></tuple></label>
+              <from><var name="OBU" free="true" /></from>
+              <to><var name="TA" free="true" /></to>
+              <message><encrypt><op><apply><function><const>ack</const></function><arg><var name="Ni" free="true" /></arg></apply></op><key><apply><function><const>k</const></function><arg><tuple><op1><var name="TA" free="true" /></op1><op2><var name="OBU" free="true" /></op2></tuple></arg></apply></key></encrypt></message>
+            </event>
+            <event type="send" index="2">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>3</const></op2></tuple></label>
+              <from><var name="TA" free="true" /></from>
+              <to><var name="RSU" free="true" /></to>
+              <message><encrypt><op><tuple><op1><var name="Klink" free="true" /></op1><op2><tuple><op1><var name="Krt" free="true" /></op1><op2><tuple><op1><var name="Kv" free="true" /></op1><op2><apply><function><const>qid</const></function><arg><var name="RSU" free="true" /></arg></apply></op2></tuple></op2></tuple></op2></tuple></op><key><apply><function><const>k</const></function><arg><tuple><op1><var name="TA" free="true" /></op1><op2><var name="RSU" free="true" /></op2></tuple></arg></apply></key></encrypt></message>
+            </event>
+            <event type="recv" index="3">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>5</const></op2></tuple></label>
+              <from><var name="RSU" free="true" /></from>
+              <to><var name="TA" free="true" /></to>
+              <message><encrypt><op><tuple><op1><apply><function><const>agg</const></function><arg><tuple><op1><var name="M" free="true" /></op1><op2><tuple><op1><var name="Nr" free="true" /></op1><op2><apply><function><const>qid</const></function><arg><var name="OBU" free="true" /></arg></apply></op2></tuple></op2></tuple></arg></apply></op1><op2><tuple><op1><var name="Nr" free="true" /></op1><op2><apply><function><const>qid</const></function><arg><var name="OBU" free="true" /></arg></apply></op2></tuple></op2></tuple></op><key><var name="Krt" free="true" /></key></encrypt></message>
+            </event>
+            <event type="send" index="4">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>6</const></op2></tuple></label>
+              <from><var name="TA" free="true" /></from>
+              <to><var name="RSU" free="true" /></to>
+              <message><encrypt><op><tuple><op1><var name="Nr" free="true" /></op1><op2><apply><function><const>qid</const></function><arg><var name="OBU" free="true" /></arg></apply></op2></tuple></op><key><var name="Krt" free="true" /></key></encrypt></message>
+            </event>
+            <event type="claim" index="5">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>TA1</const></op2></tuple></label>
+              <role><var name="TA" free="true" /></role>
+              <type><const>Secret</const></type>
+              <argument><var name="Ni" free="true" /></argument>
+            </event>
+            <event type="claim" index="6">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>TA2</const></op2></tuple></label>
+              <role><var name="TA" free="true" /></role>
+              <type><const>Secret</const></type>
+              <argument><var name="Kir" free="true" /></argument>
+            </event>
+            <event type="claim" index="7">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>TA3</const></op2></tuple></label>
+              <role><var name="TA" free="true" /></role>
+              <type><const>Secret</const></type>
+              <argument><var name="Nr" free="true" /></argument>
+            </event>
+          </eventlist>
+        </role>
+        <role>
+          <rolename>RSU</rolename>
+          <eventlist>
+            <event type="recv" index="0">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>3</const></op2></tuple></label>
+              <from><var name="TA" free="true" /></from>
+              <to><var name="RSU" free="true" /></to>
+              <message><encrypt><op><tuple><op1><var name="Klink" free="true" /></op1><op2><tuple><op1><var name="Krt" free="true" /></op1><op2><tuple><op1><var name="Kv" free="true" /></op1><op2><apply><function><const>qid</const></function><arg><var name="RSU" free="true" /></arg></apply></op2></tuple></op2></tuple></op2></tuple></op><key><apply><function><const>k</const></function><arg><tuple><op1><var name="TA" free="true" /></op1><op2><var name="RSU" free="true" /></op2></tuple></arg></apply></key></encrypt></message>
+            </event>
+            <event type="recv" index="1">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>4</const></op2></tuple></label>
+              <from><var name="OBU" free="true" /></from>
+              <to><var name="RSU" free="true" /></to>
+              <message><encrypt><op><tuple><op1><var name="M" free="true" /></op1><op2><tuple><op1><var name="Nr" free="true" /></op1><op2><tuple><op1><apply><function><const>qid</const></function><arg><var name="OBU" free="true" /></arg></apply></op1><op2><apply><function><const>sig</const></function><arg><tuple><op1><var name="OBU" free="true" /></op1><op2><var name="Nr" free="true" /></op2></tuple></arg></apply></op2></tuple></op2></tuple></op2></tuple></op><key><var name="Klink" free="true" /></key></encrypt></message>
+            </event>
+            <event type="claim" index="2">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>RSU1</const></op2></tuple></label>
+              <role><var name="RSU" free="true" /></role>
+              <type><const>Running</const></type>
+              <argument><tuple><op1><var name="OBU" free="true" /></op1><op2><var name="Nr" free="true" /></op2></tuple></argument>
+            </event>
+            <event type="claim" index="3">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>RSU2</const></op2></tuple></label>
+              <role><var name="RSU" free="true" /></role>
+              <type><const>Secret</const></type>
+              <argument><var name="Nr" free="true" /></argument>
+            </event>
+            <event type="send" index="4">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>5</const></op2></tuple></label>
+              <from><var name="RSU" free="true" /></from>
+              <to><var name="TA" free="true" /></to>
+              <message><encrypt><op><tuple><op1><apply><function><const>agg</const></function><arg><tuple><op1><var name="M" free="true" /></op1><op2><tuple><op1><var name="Nr" free="true" /></op1><op2><apply><function><const>qid</const></function><arg><var name="OBU" free="true" /></arg></apply></op2></tuple></op2></tuple></arg></apply></op1><op2><tuple><op1><var name="Nr" free="true" /></op1><op2><apply><function><const>qid</const></function><arg><var name="OBU" free="true" /></arg></apply></op2></tuple></op2></tuple></op><key><var name="Krt" free="true" /></key></encrypt></message>
+            </event>
+            <event type="recv" index="5">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>6</const></op2></tuple></label>
+              <from><var name="TA" free="true" /></from>
+              <to><var name="RSU" free="true" /></to>
+              <message><encrypt><op><tuple><op1><var name="Nr" free="true" /></op1><op2><apply><function><const>qid</const></function><arg><var name="OBU" free="true" /></arg></apply></op2></tuple></op><key><var name="Krt" free="true" /></key></encrypt></message>
+            </event>
+            <event type="send" index="6">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>7</const></op2></tuple></label>
+              <from><var name="RSU" free="true" /></from>
+              <to><var name="OBU" free="true" /></to>
+              <message><encrypt><op><tuple><op1><var name="Nr" free="true" /></op1><op2><apply><function><const>qid</const></function><arg><var name="OBU" free="true" /></arg></apply></op2></tuple></op><key><var name="Kv" free="true" /></key></encrypt></message>
+            </event>
+            <event type="claim" index="7">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>RSU3</const></op2></tuple></label>
+              <role><var name="RSU" free="true" /></role>
+              <type><const>Commit</const></type>
+              <argument><tuple><op1><var name="OBU" free="true" /></op1><op2><var name="Nr" free="true" /></op2></tuple></argument>
+            </event>
+            <event type="claim" index="8">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>RSU4</const></op2></tuple></label>
+              <role><var name="RSU" free="true" /></role>
+              <type><const>Alive</const></type>
+            </event>
+            <event type="claim" index="9">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>RSU5</const></op2></tuple></label>
+              <role><var name="RSU" free="true" /></role>
+              <type><const>Weakagree</const></type>
+            </event>
+            <event type="claim" index="10">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>RSU6</const></op2></tuple></label>
+              <role><var name="RSU" free="true" /></role>
+              <type><const>Niagree</const></type>
+            </event>
+            <event type="claim" index="11">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>RSU7</const></op2></tuple></label>
+              <role><var name="RSU" free="true" /></role>
+              <type><const>Nisynch</const></type>
+            </event>
+          </eventlist>
+        </role>
+        <role>
+          <rolename>OBU</rolename>
+          <eventlist>
+            <event type="recv" index="0">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>1</const></op2></tuple></label>
+              <from><var name="TA" free="true" /></from>
+              <to><var name="OBU" free="true" /></to>
+              <message><encrypt><op><tuple><op1><var name="Kir" free="true" /></op1><op2><tuple><op1><var name="Klink" free="true" /></op1><op2><tuple><op1><var name="Kv" free="true" /></op1><op2><tuple><op1><var name="Ni" free="true" /></op1><op2><apply><function><const>qid</const></function><arg><var name="OBU" free="true" /></arg></apply></op2></tuple></op2></tuple></op2></tuple></op2></tuple></op><key><apply><function><const>k</const></function><arg><tuple><op1><var name="TA" free="true" /></op1><op2><var name="OBU" free="true" /></op2></tuple></arg></apply></key></encrypt></message>
+            </event>
+            <event type="claim" index="1">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>OBU1</const></op2></tuple></label>
+              <role><var name="OBU" free="true" /></role>
+              <type><const>Secret</const></type>
+              <argument><var name="Ni" free="true" /></argument>
+            </event>
+            <event type="claim" index="2">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>OBU2</const></op2></tuple></label>
+              <role><var name="OBU" free="true" /></role>
+              <type><const>Secret</const></type>
+              <argument><var name="Kir" free="true" /></argument>
+            </event>
+            <event type="send" index="3">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>2</const></op2></tuple></label>
+              <from><var name="OBU" free="true" /></from>
+              <to><var name="TA" free="true" /></to>
+              <message><encrypt><op><apply><function><const>ack</const></function><arg><var name="Ni" free="true" /></arg></apply></op><key><apply><function><const>k</const></function><arg><tuple><op1><var name="TA" free="true" /></op1><op2><var name="OBU" free="true" /></op2></tuple></arg></apply></key></encrypt></message>
+            </event>
+            <event type="claim" index="4">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>OBU3</const></op2></tuple></label>
+              <role><var name="OBU" free="true" /></role>
+              <type><const>Running</const></type>
+              <argument><tuple><op1><var name="RSU" free="true" /></op1><op2><var name="Nr" free="true" /></op2></tuple></argument>
+            </event>
+            <event type="send" index="5">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>4</const></op2></tuple></label>
+              <from><var name="OBU" free="true" /></from>
+              <to><var name="RSU" free="true" /></to>
+              <message><encrypt><op><tuple><op1><var name="M" free="true" /></op1><op2><tuple><op1><var name="Nr" free="true" /></op1><op2><tuple><op1><apply><function><const>qid</const></function><arg><var name="OBU" free="true" /></arg></apply></op1><op2><apply><function><const>sig</const></function><arg><tuple><op1><var name="OBU" free="true" /></op1><op2><var name="Nr" free="true" /></op2></tuple></arg></apply></op2></tuple></op2></tuple></op2></tuple></op><key><var name="Klink" free="true" /></key></encrypt></message>
+            </event>
+            <event type="claim" index="6">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>OBU4</const></op2></tuple></label>
+              <role><var name="OBU" free="true" /></role>
+              <type><const>Secret</const></type>
+              <argument><var name="Nr" free="true" /></argument>
+            </event>
+            <event type="recv" index="7">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>7</const></op2></tuple></label>
+              <from><var name="RSU" free="true" /></from>
+              <to><var name="OBU" free="true" /></to>
+              <message><encrypt><op><tuple><op1><var name="Nr" free="true" /></op1><op2><apply><function><const>qid</const></function><arg><var name="OBU" free="true" /></arg></apply></op2></tuple></op><key><var name="Kv" free="true" /></key></encrypt></message>
+            </event>
+            <event type="claim" index="8">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>OBU5</const></op2></tuple></label>
+              <role><var name="OBU" free="true" /></role>
+              <type><const>Commit</const></type>
+              <argument><tuple><op1><var name="RSU" free="true" /></op1><op2><var name="Nr" free="true" /></op2></tuple></argument>
+            </event>
+            <event type="claim" index="9">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>OBU6</const></op2></tuple></label>
+              <role><var name="OBU" free="true" /></role>
+              <type><const>Alive</const></type>
+            </event>
+            <event type="claim" index="10">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>OBU7</const></op2></tuple></label>
+              <role><var name="OBU" free="true" /></role>
+              <type><const>Weakagree</const></type>
+            </event>
+            <event type="claim" index="11">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>OBU8</const></op2></tuple></label>
+              <role><var name="OBU" free="true" /></role>
+              <type><const>Niagree</const></type>
+            </event>
+            <event type="claim" index="12">
+              <label><tuple><op1><const>vanetqas</const></op1><op2><const>OBU9</const></op2></tuple></label>
+              <role><var name="OBU" free="true" /></role>
+              <type><const>Nisynch</const></type>
+            </event>
+          </eventlist>
+        </role>
+      </protocol>
+      <untrusted>
+        <termlist>
+          <const>Eve</const>
+        </termlist>
+      </untrusted>
+    </system>
+    <variables>
+      <variable typeflaw="false" run="0">
+        <name>
+          <term>
+            <var name="KlinkV#0" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>QuantumKey</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Klink#2</const>
+          </term>
+          <type>
+            <termlist>
+              <const>QuantumKey</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+      <variable typeflaw="false" run="0">
+        <name>
+          <term>
+            <var name="KrtV#0" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>QuantumKey</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Krt#2</const>
+          </term>
+          <type>
+            <termlist>
+              <const>QuantumKey</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+      <variable typeflaw="false" run="0">
+        <name>
+          <term>
+            <var name="KvV#0" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>QuantumKey</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Kv#2</const>
+          </term>
+          <type>
+            <termlist>
+              <const>QuantumKey</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+      <variable typeflaw="false" run="0">
+        <name>
+          <term>
+            <var name="NrV#0" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>Nonce</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Nonce#10</const>
+          </term>
+          <type>
+            <termlist>
+              <const>Nonce</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+      <variable typeflaw="false" run="0">
+        <name>
+          <term>
+            <var name="MV#0" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>Nonce</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Nonce#9</const>
+          </term>
+          <type>
+            <termlist>
+              <const>Nonce</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+      <variable typeflaw="false" run="0">
+        <name>
+          <term>
+            <var name="TAV#0" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Bob</const>
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+      <variable typeflaw="false" run="0">
+        <name>
+          <term>
+            <var name="RSUV#0" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Charlie</const>
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+      <variable typeflaw="false" run="0">
+        <name>
+          <term>
+            <var name="OBUV#0" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Alice</const>
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+      <variable typeflaw="false" run="2">
+        <name>
+          <term>
+            <var name="NrV#2" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>Nonce</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Nonce#12</const>
+          </term>
+          <type>
+            <termlist>
+              <const>Nonce</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+      <variable typeflaw="false" run="2">
+        <name>
+          <term>
+            <var name="MV#2" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>Nonce</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Nonce#11</const>
+          </term>
+          <type>
+            <termlist>
+              <const>Nonce</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+      <variable typeflaw="false" run="2">
+        <name>
+          <term>
+            <var name="TAV#2" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Bob</const>
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+      <variable typeflaw="false" run="2">
+        <name>
+          <term>
+            <var name="RSUV#2" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Charlie</const>
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+      <variable typeflaw="false" run="2">
+        <name>
+          <term>
+            <var name="OBUV#2" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Eve</const>
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+    </variables>
+    <semitrace>
+      <run>
+        <runid>0</runid>
+        <protocol><const>vanetqas</const></protocol>
+        <rolename>RSU</rolename>
+        <roleagents>
+          <role>
+            <rolename>OBU</rolename>
+            <agent><const>Alice</const></agent>
+          </role>
+          <role>
+            <rolename>RSU</rolename>
+            <agent><const>Charlie</const></agent>
+          </role>
+          <role>
+            <rolename>TA</rolename>
+            <agent><const>Bob</const></agent>
+          </role>
+        </roleagents>
+        <variables>
+          <variable typeflaw="false" run="0">
+            <name>
+              <term>
+                <var name="MV#0" free="true" />
+              </term>
+              <type>
+                <termlist>
+                  <const>Nonce</const>
+                </termlist>
+              </type>
+            </name>
+            <substitution>
+              <term>
+                <const>Nonce#9</const>
+              </term>
+              <type>
+                <termlist>
+                  <const>Nonce</const>
+                </termlist>
+              </type>
+            </substitution>
+          </variable>
+          <variable typeflaw="false" run="0">
+            <name>
+              <term>
+                <var name="NrV#0" free="true" />
+              </term>
+              <type>
+                <termlist>
+                  <const>Nonce</const>
+                </termlist>
+              </type>
+            </name>
+            <substitution>
+              <term>
+                <const>Nonce#10</const>
+              </term>
+              <type>
+                <termlist>
+                  <const>Nonce</const>
+                </termlist>
+              </type>
+            </substitution>
+          </variable>
+          <variable typeflaw="false" run="0">
+            <name>
+              <term>
+                <var name="KvV#0" free="true" />
+              </term>
+              <type>
+                <termlist>
+                  <const>QuantumKey</const>
+                </termlist>
+              </type>
+            </name>
+            <substitution>
+              <term>
+                <const>Kv#2</const>
+              </term>
+              <type>
+                <termlist>
+                  <const>QuantumKey</const>
+                </termlist>
+              </type>
+            </substitution>
+          </variable>
+          <variable typeflaw="false" run="0">
+            <name>
+              <term>
+                <var name="KrtV#0" free="true" />
+              </term>
+              <type>
+                <termlist>
+                  <const>QuantumKey</const>
+                </termlist>
+              </type>
+            </name>
+            <substitution>
+              <term>
+                <const>Krt#2</const>
+              </term>
+              <type>
+                <termlist>
+                  <const>QuantumKey</const>
+                </termlist>
+              </type>
+            </substitution>
+          </variable>
+          <variable typeflaw="false" run="0">
+            <name>
+              <term>
+                <var name="KlinkV#0" free="true" />
+              </term>
+              <type>
+                <termlist>
+                  <const>QuantumKey</const>
+                </termlist>
+              </type>
+            </name>
+            <substitution>
+              <term>
+                <const>Klink#2</const>
+              </term>
+              <type>
+                <termlist>
+                  <const>QuantumKey</const>
+                </termlist>
+              </type>
+            </substitution>
+          </variable>
+        </variables>
+        <eventlist>
+          <event type="recv" index="0">
+            <label><tuple><op1><const>vanetqas</const></op1><op2><const>3</const></op2></tuple></label>
+            <from><const>Bob</const></from>
+            <to><const>Charlie</const></to>
+            <message><encrypt><op><tuple><op1><const>Klink#2</const></op1><op2><tuple><op1><const>Krt#2</const></op1><op2><tuple><op1><const>Kv#2</const></op1><op2><apply><function><const>qid</const></function><arg><const>Charlie</const></arg></apply></op2></tuple></op2></tuple></op2></tuple></op><key><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Charlie</const></op2></tuple></arg></apply></key></encrypt></message>
+              <follows>
+                <after run="2" index="2" />
+                <encrypt><op><tuple><op1><const>Klink#2</const></op1><op2><tuple><op1><const>Krt#2</const></op1><op2><tuple><op1><const>Kv#2</const></op1><op2><apply><function><const>qid</const></function><arg><const>Charlie</const></arg></apply></op2></tuple></op2></tuple></op2></tuple></op><key><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Charlie</const></op2></tuple></arg></apply></key></encrypt>
+              </follows>
+          </event>
+          <event type="recv" index="1">
+            <label><tuple><op1><const>vanetqas</const></op1><op2><const>4</const></op2></tuple></label>
+            <from><const>Alice</const></from>
+            <to><const>Charlie</const></to>
+            <message><encrypt><op><tuple><op1><const>Nonce#9</const></op1><op2><tuple><op1><const>Nonce#10</const></op1><op2><tuple><op1><apply><function><const>qid</const></function><arg><const>Alice</const></arg></apply></op1><op2><apply><function><const>sig</const></function><arg><tuple><op1><const>Alice</const></op1><op2><const>Nonce#10</const></op2></tuple></arg></apply></op2></tuple></op2></tuple></op2></tuple></op><key><const>Klink#2</const></key></encrypt></message>
+              <follows>
+                <after run="3" index="2" />
+                <encrypt><op><tuple><op1><const>Nonce#9</const></op1><op2><tuple><op1><const>Nonce#10</const></op1><op2><tuple><op1><apply><function><const>qid</const></function><arg><const>Alice</const></arg></apply></op1><op2><apply><function><const>sig</const></function><arg><tuple><op1><const>Alice</const></op1><op2><const>Nonce#10</const></op2></tuple></arg></apply></op2></tuple></op2></tuple></op2></tuple></op><key><const>Klink#2</const></key></encrypt>
+              </follows>
+          </event>
+          <event type="claim" index="2">
+            <label><tuple><op1><const>vanetqas</const></op1><op2><const>RSU1</const></op2></tuple></label>
+            <role><const>Charlie</const></role>
+            <type><const>Running</const></type>
+            <argument><tuple><op1><const>Alice</const></op1><op2><const>Nonce#10</const></op2></tuple></argument>
+          </event>
+          <event type="claim" index="3">
+            <label><tuple><op1><const>vanetqas</const></op1><op2><const>RSU2</const></op2></tuple></label>
+            <role><const>Charlie</const></role>
+            <type><const>Secret</const></type>
+            <argument><const>Nonce#10</const></argument>
+              <follows>
+                <unbound />
+                <const>Nonce#10</const>
+              </follows>
+          </event>
+        </eventlist>
+      </run>
+      <run>
+        <runid>1</runid>
+        <protocol intruder="true"><const> INTRUDER </const></protocol>
+        <rolename>I_M: Atomic message</rolename>
+        <roleagents>
+        </roleagents>
+        <variables>
+        </variables>
+        <eventlist>
+          <event type="send" index="0">
+            <message><tuple><op1><tuple><op1><tuple><op1><tuple><op1><const>Alice</const></op1><op2><const>ack</const></op2></tuple></op1><op2><tuple><op1><const>Charlie</const></op1><op2><const>Bob</const></op2></tuple></op2></tuple></op1><op2><tuple><op1><tuple><op1><const>sig</const></op1><op2><const>pk</const></op2></tuple></op1><op2><tuple><op1><const>qid</const></op1><op2><const>agg</const></op2></tuple></op2></tuple></op2></tuple></op1><op2><tuple><op1><tuple><op1><tuple><op1><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></op1><op2><apply><function><const>k</const></function><arg><tuple><op1><const>Alice</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></op2></tuple></op1><op2><tuple><op1><apply><function><const>k</const></function><arg><tuple><op1><const>Eve</const></op1><op2><const>Alice</const></op2></tuple></arg></apply></op1><op2><apply><function><const>k</const></function><arg><tuple><op1><const>Charlie</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></op2></tuple></op2></tuple></op1><op2><tuple><op1><tuple><op1><const>Eve</const></op1><op2><const>Dave</const></op2></tuple></op1><op2><tuple><op1><apply><function><const>sk</const></function><arg><const>Eve</const></arg></apply></op1><op2><tuple><op1><const>Simon</const></op1><op2><const>Pete</const></op2></tuple></op2></tuple></op2></tuple></op2></tuple></op2></tuple></message>
+          </event>
+        </eventlist>
+      </run>
+      <run>
+        <runid>2</runid>
+        <protocol untrustedrun="true"><const>vanetqas</const></protocol>
+        <rolename>TA</rolename>
+        <roleagents>
+          <role>
+            <rolename>OBU</rolename>
+            <agent><const>Eve</const></agent>
+          </role>
+          <role>
+            <rolename>RSU</rolename>
+            <agent><const>Charlie</const></agent>
+          </role>
+          <role>
+            <rolename>TA</rolename>
+            <agent><const>Bob</const></agent>
+          </role>
+        </roleagents>
+        <variables>
+          <variable typeflaw="false" run="2">
+            <name>
+              <term>
+                <var name="MV#2" free="true" />
+              </term>
+              <type>
+                <termlist>
+                  <const>Nonce</const>
+                </termlist>
+              </type>
+            </name>
+            <substitution>
+              <term>
+                <const>Nonce#11</const>
+              </term>
+              <type>
+                <termlist>
+                  <const>Nonce</const>
+                </termlist>
+              </type>
+            </substitution>
+          </variable>
+          <variable typeflaw="false" run="2">
+            <name>
+              <term>
+                <var name="NrV#2" free="true" />
+              </term>
+              <type>
+                <termlist>
+                  <const>Nonce</const>
+                </termlist>
+              </type>
+            </name>
+            <substitution>
+              <term>
+                <const>Nonce#12</const>
+              </term>
+              <type>
+                <termlist>
+                  <const>Nonce</const>
+                </termlist>
+              </type>
+            </substitution>
+          </variable>
+        </variables>
+        <eventlist>
+          <event type="send" index="0">
+            <label><tuple><op1><const>vanetqas</const></op1><op2><const>1</const></op2></tuple></label>
+            <from><const>Bob</const></from>
+            <to><const>Eve</const></to>
+            <message><encrypt><op><tuple><op1><const>Kir#2</const></op1><op2><tuple><op1><const>Klink#2</const></op1><op2><tuple><op1><const>Kv#2</const></op1><op2><tuple><op1><const>Ni#2</const></op1><op2><apply><function><const>qid</const></function><arg><const>Eve</const></arg></apply></op2></tuple></op2></tuple></op2></tuple></op2></tuple></op><key><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></key></encrypt></message>
+          </event>
+          <event type="recv" index="1">
+            <label><tuple><op1><const>vanetqas</const></op1><op2><const>2</const></op2></tuple></label>
+            <from><const>Eve</const></from>
+            <to><const>Bob</const></to>
+            <message><encrypt><op><apply><function><const>ack</const></function><arg><const>Ni#2</const></arg></apply></op><key><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></key></encrypt></message>
+              <follows>
+                <after run="4" index="2" />
+                <encrypt><op><apply><function><const>ack</const></function><arg><const>Ni#2</const></arg></apply></op><key><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></key></encrypt>
+              </follows>
+          </event>
+          <event type="send" index="2">
+            <label><tuple><op1><const>vanetqas</const></op1><op2><const>3</const></op2></tuple></label>
+            <from><const>Bob</const></from>
+            <to><const>Charlie</const></to>
+            <message><encrypt><op><tuple><op1><const>Klink#2</const></op1><op2><tuple><op1><const>Krt#2</const></op1><op2><tuple><op1><const>Kv#2</const></op1><op2><apply><function><const>qid</const></function><arg><const>Charlie</const></arg></apply></op2></tuple></op2></tuple></op2></tuple></op><key><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Charlie</const></op2></tuple></arg></apply></key></encrypt></message>
+          </event>
+        </eventlist>
+      </run>
+      <run>
+        <runid>3</runid>
+        <protocol intruder="true"><const> INTRUDER </const></protocol>
+        <rolename>I_E: Encrypt</rolename>
+        <roleagents>
+        </roleagents>
+        <variables>
+        </variables>
+        <eventlist>
+          <event type="recv" index="0">
+            <message><tuple><op1><const>Nonce#9</const></op1><op2><tuple><op1><const>Nonce#10</const></op1><op2><tuple><op1><apply><function><const>qid</const></function><arg><const>Alice</const></arg></apply></op1><op2><apply><function><const>sig</const></function><arg><tuple><op1><const>Alice</const></op1><op2><const>Nonce#10</const></op2></tuple></arg></apply></op2></tuple></op2></tuple></op2></tuple></message>
+              <follows>
+                <after run="7" index="2" />
+                <apply><function><const>sig</const></function><arg><tuple><op1><const>Alice</const></op1><op2><const>Nonce#10</const></op2></tuple></arg></apply>
+              </follows>
+              <follows>
+                <after run="6" index="2" />
+                <apply><function><const>qid</const></function><arg><const>Alice</const></arg></apply>
+              </follows>
+              <follows>
+                <unbound />
+                <const>Nonce#10</const>
+              </follows>
+              <follows>
+                <unbound />
+                <const>Nonce#9</const>
+              </follows>
+          </event>
+          <event type="recv" index="1">
+            <message><const>Klink#2</const></message>
+              <follows>
+                <after run="8" index="2" />
+                <const>Klink#2</const>
+              </follows>
+          </event>
+          <event type="send" index="2">
+            <message><encrypt><op><tuple><op1><const>Nonce#9</const></op1><op2><tuple><op1><const>Nonce#10</const></op1><op2><tuple><op1><apply><function><const>qid</const></function><arg><const>Alice</const></arg></apply></op1><op2><apply><function><const>sig</const></function><arg><tuple><op1><const>Alice</const></op1><op2><const>Nonce#10</const></op2></tuple></arg></apply></op2></tuple></op2></tuple></op2></tuple></op><key><const>Klink#2</const></key></encrypt></message>
+          </event>
+        </eventlist>
+      </run>
+      <run>
+        <runid>4</runid>
+        <protocol intruder="true"><const> INTRUDER </const></protocol>
+        <rolename>I_E: Encrypt</rolename>
+        <roleagents>
+        </roleagents>
+        <variables>
+        </variables>
+        <eventlist>
+          <event type="recv" index="0">
+            <message><apply><function><const>ack</const></function><arg><const>Ni#2</const></arg></apply></message>
+              <follows>
+                <after run="5" index="2" />
+                <apply><function><const>ack</const></function><arg><const>Ni#2</const></arg></apply>
+              </follows>
+          </event>
+          <event type="recv" index="1">
+            <message><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></message>
+              <follows>
+                <after run="1" index="0" />
+                <apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply>
+              </follows>
+          </event>
+          <event type="send" index="2">
+            <message><encrypt><op><apply><function><const>ack</const></function><arg><const>Ni#2</const></arg></apply></op><key><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></key></encrypt></message>
+          </event>
+        </eventlist>
+      </run>
+      <run>
+        <runid>5</runid>
+        <protocol intruder="true"><const> INTRUDER </const></protocol>
+        <rolename>I_E: Encrypt</rolename>
+        <roleagents>
+        </roleagents>
+        <variables>
+        </variables>
+        <eventlist>
+          <event type="recv" index="0">
+            <message><const>Ni#2</const></message>
+              <follows>
+                <after run="8" index="2" />
+                <const>Ni#2</const>
+              </follows>
+          </event>
+          <event type="recv" index="1">
+            <message><const>ack</const></message>
+              <follows>
+                <after run="1" index="0" />
+                <const>ack</const>
+              </follows>
+          </event>
+          <event type="send" index="2">
+            <message><apply><function><const>ack</const></function><arg><const>Ni#2</const></arg></apply></message>
+          </event>
+        </eventlist>
+      </run>
+      <run>
+        <runid>6</runid>
+        <protocol intruder="true"><const> INTRUDER </const></protocol>
+        <rolename>I_E: Encrypt</rolename>
+        <roleagents>
+        </roleagents>
+        <variables>
+        </variables>
+        <eventlist>
+          <event type="recv" index="0">
+            <message><const>Alice</const></message>
+              <follows>
+                <unbound />
+                <const>Alice</const>
+              </follows>
+          </event>
+          <event type="recv" index="1">
+            <message><const>qid</const></message>
+              <follows>
+                <after run="1" index="0" />
+                <const>qid</const>
+              </follows>
+          </event>
+          <event type="send" index="2">
+            <message><apply><function><const>qid</const></function><arg><const>Alice</const></arg></apply></message>
+          </event>
+        </eventlist>
+      </run>
+      <run>
+        <runid>7</runid>
+        <protocol intruder="true"><const> INTRUDER </const></protocol>
+        <rolename>I_E: Encrypt</rolename>
+        <roleagents>
+        </roleagents>
+        <variables>
+        </variables>
+        <eventlist>
+          <event type="recv" index="0">
+            <message><tuple><op1><const>Alice</const></op1><op2><const>Nonce#10</const></op2></tuple></message>
+              <follows>
+                <unbound />
+                <const>Nonce#10</const>
+              </follows>
+              <follows>
+                <unbound />
+                <const>Alice</const>
+              </follows>
+          </event>
+          <event type="recv" index="1">
+            <message><const>sig</const></message>
+              <follows>
+                <after run="1" index="0" />
+                <const>sig</const>
+              </follows>
+          </event>
+          <event type="send" index="2">
+            <message><apply><function><const>sig</const></function><arg><tuple><op1><const>Alice</const></op1><op2><const>Nonce#10</const></op2></tuple></arg></apply></message>
+          </event>
+        </eventlist>
+      </run>
+      <run>
+        <runid>8</runid>
+        <protocol intruder="true"><const> INTRUDER </const></protocol>
+        <rolename>I_D: Decrypt</rolename>
+        <roleagents>
+        </roleagents>
+        <variables>
+        </variables>
+        <eventlist>
+          <event type="recv" index="0">
+            <message><encrypt><op><tuple><op1><const>Kir#2</const></op1><op2><tuple><op1><const>Klink#2</const></op1><op2><tuple><op1><const>Kv#2</const></op1><op2><tuple><op1><const>Ni#2</const></op1><op2><apply><function><const>qid</const></function><arg><const>Eve</const></arg></apply></op2></tuple></op2></tuple></op2></tuple></op2></tuple></op><key><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></key></encrypt></message>
+              <follows>
+                <after run="2" index="0" />
+                <encrypt><op><tuple><op1><const>Kir#2</const></op1><op2><tuple><op1><const>Klink#2</const></op1><op2><tuple><op1><const>Kv#2</const></op1><op2><tuple><op1><const>Ni#2</const></op1><op2><apply><function><const>qid</const></function><arg><const>Eve</const></arg></apply></op2></tuple></op2></tuple></op2></tuple></op2></tuple></op><key><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></key></encrypt>
+              </follows>
+          </event>
+          <event type="recv" index="1">
+            <message><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></message>
+              <follows>
+                <after run="1" index="0" />
+                <apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply>
+              </follows>
+          </event>
+          <event type="send" index="2">
+            <message><tuple><op1><const>Kir#2</const></op1><op2><tuple><op1><const>Klink#2</const></op1><op2><tuple><op1><const>Kv#2</const></op1><op2><tuple><op1><const>Ni#2</const></op1><op2><apply><function><const>qid</const></function><arg><const>Eve</const></arg></apply></op2></tuple></op2></tuple></op2></tuple></op2></tuple></message>
+          </event>
+        </eventlist>
+      </run>
+    </semitrace>
+  </state>
+  <claimstatus>
+    <claimtype><const>Secret</const></claimtype>
+    <label><tuple><op1><const>vanetqas</const></op1><op2><const>RSU2</const></op2></tuple></label>
+    <protocol><const>vanetqas</const></protocol>
+    <role><var name="RSU" free="true" /></role>
+    <parameter><var name="Nr" free="true" /></parameter>
+    <failed>2</failed>
+    <count>3</count>
+    <states>2420</states>
+  </claimstatus>
+</scyther>

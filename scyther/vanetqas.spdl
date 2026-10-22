@@ -1,0 +1,129 @@
+# =====================================================================
+# SPDL model of the proposed quantum aggregate signature VANET protocol
+#
+#   S. Prajapat, D. Kumar, M. S. Hossain, "Secure quantum aggregate
+#   signature scheme for vehicular ad-hoc networks",
+#   Vehicular Communications 56 (2025) 100974, Section 5.3
+#
+# Roles (as in the paper's Fig. 3): RSU (A), OBU (B), TA (C).
+#
+# Scyther analyses under perfect cryptography, so the quantum primitives
+# are abstracted to their symbolic counterparts:
+#   - BB84 QKD + pre-shared entangled pairs (Alg. 1) -> link keys k(.)
+#   - quantum signature |S_i> (Alg. 2)               -> {..}sk(OBU)
+#   - aggregate signature |S_agg> (Alg. 3)           -> agg(M, Nr, qid)
+#   - teleportation channel                          -> protected channels
+#
+# v2 (2026-01) - Lowe-style identity binding, after the v1 attack
+# (attack_v1.xml): v1's TA->RSU msg3 carried no OBU identity, so a TA
+# run with an untrusted OBU (Eve) could hand its Klink to a trusted
+# RSU run for a different OBU, and v1's sig() was a free constructor
+# (publicly forgeable).  v2 therefore
+#   (1) adds qid(OBU) to msg3 so the RSU's session is bound to the
+#       OBU identity the TA intended, and
+#   (2) replaces sig(OBU,Nr) by a genuine {..}sk(OBU) signature term
+#       that only the holder of sk(OBU) can construct (the inner term
+#       stays inside the Klink encryption because {..}sk is readable
+#       by anyone holding pk(OBU)).
+# Claims: secrecy of Nr, Kir, Ni plus Alive, Weakagree, Niagree and
+# Nisynch for both communicating parties (OBU and RSU).
+# =====================================================================
+
+usertype QuantumKey;
+const agg: Function;
+const qid: Function;     # pseudo-identity binding
+const ack: Function;
+
+protocol vanetqas(OBU, RSU, TA)
+{
+    # ---------------- OBU (vehicle, signs messages) ----------------
+    role OBU
+    {
+        fresh Ni: Nonce;            # identity nonce from the TA
+        fresh Nr: Nonce;            # fresh vehicular message binding
+        fresh M: Nonce;             # vehicular message (speed/location)
+        var Kir: QuantumKey;        # TA-OBU quantum key        (Alg. 1)
+        var Klink: QuantumKey;      # OBU-RSU entanglement key  (Alg. 1)
+        var Kv: QuantumKey;         # verdict channel key       (Alg. 4)
+
+        # -- Algorithm 1: setup and key distribution (TA -> OBU) --
+        recv_1(TA,OBU,{Kir,Klink,Kv,Ni,qid(OBU)}k(TA,OBU));
+        claim(OBU,Secret,Ni);
+        claim(OBU,Secret,Kir);
+        send_2(OBU,TA,{ack(Ni)}k(TA,OBU));
+
+        # -- Algorithm 2: message signing by OBU (OBU -> RSU) --
+        claim(OBU,Running,RSU,Nr);
+        send_4(OBU,RSU,{{M,Nr,qid(OBU)}sk(OBU)}Klink);
+        claim(OBU,Secret,Nr);
+
+        # -- Algorithm 4: verification verdict (RSU -> OBU) --
+        recv_7(RSU,OBU,{Nr,qid(OBU)}Kv);
+        claim(OBU,Commit,RSU,Nr);
+
+        claim(OBU,Alive);
+        claim(OBU,Weakagree);
+        claim(OBU,Niagree);
+        claim(OBU,Nisynch);
+    }
+
+    # ---------------- RSU (collects and aggregates) ----------------
+    role RSU
+    {
+        var Klink: QuantumKey;      # shared with OBU (entanglement)
+        var Krt: QuantumKey;        # shared with TA
+        var Kv: QuantumKey;         # verdict channel to OBU
+        var Nr: Nonce;
+        var M: Nonce;
+
+        # -- Algorithm 1: key distribution (TA -> RSU) --
+        # v2: qid(OBU) binds this session to the OBU the TA meant.
+        recv_3(TA,RSU,{Klink,Krt,Kv,qid(RSU),qid(OBU)}k(TA,RSU));
+
+        # -- Algorithm 2 received / Algorithm 3 aggregation (OBU -> RSU) --
+        recv_4(OBU,RSU,{{M,Nr,qid(OBU)}sk(OBU)}Klink);
+        claim(RSU,Running,OBU,Nr);
+        claim(RSU,Secret,Nr);
+
+        # -- Algorithm 3: forward aggregate to TA (RSU -> TA) --
+        send_5(RSU,TA,{agg(M,Nr,qid(OBU)),Nr,qid(OBU)}Krt);
+
+        # -- Algorithm 4: verification verdict (TA -> RSU) --
+        recv_6(TA,RSU,{Nr,qid(OBU)}Krt);
+
+        # forward the verdict to the OBU
+        send_7(RSU,OBU,{Nr,qid(OBU)}Kv);
+        claim(RSU,Commit,OBU,Nr);
+
+        claim(RSU,Alive);
+        claim(RSU,Weakagree);
+        claim(RSU,Niagree);
+        claim(RSU,Nisynch);
+    }
+
+    # ---------------- TA (trusted authority) ----------------
+    role TA
+    {
+        fresh Kir: QuantumKey;      # quantum key for the OBU
+        fresh Klink: QuantumKey;    # entanglement-derived link key
+        fresh Krt: QuantumKey;      # RSU-TA channel key
+        fresh Kv: QuantumKey;       # verdict channel key
+        fresh Ni: Nonce;            # identity nonce issued to the OBU
+        var Nr: Nonce;
+        var M: Nonce;
+
+        # -- Algorithm 1: generate and distribute key material --
+        send_1(TA,OBU,{Kir,Klink,Kv,Ni,qid(OBU)}k(TA,OBU));
+        recv_2(OBU,TA,{ack(Ni)}k(TA,OBU));
+        # v2: qid(OBU) binds the RSU's Klink to the correct OBU.
+        send_3(TA,RSU,{Klink,Krt,Kv,qid(RSU),qid(OBU)}k(TA,RSU));
+
+        # -- Algorithm 3/4: receive aggregate, verify, issue verdict --
+        recv_5(RSU,TA,{agg(M,Nr,qid(OBU)),Nr,qid(OBU)}Krt);
+        send_6(TA,RSU,{Nr,qid(OBU)}Krt);
+
+        claim(TA,Secret,Ni);
+        claim(TA,Secret,Kir);
+        claim(TA,Secret,Nr);
+    }
+}

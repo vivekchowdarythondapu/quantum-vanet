@@ -1,0 +1,16 @@
+protocol mininit(A,B)
+{
+    role A
+    {
+        fresh n: Nonce;
+        init k(A,B);
+        send_1(A,B, {n}k(A,B));
+    }
+    role B
+    {
+        var n: Nonce;
+        init k(A,B);
+        recv_1(A,B,{n}k(A,B));
+        claim(B,Secret,n);
+    }
+}

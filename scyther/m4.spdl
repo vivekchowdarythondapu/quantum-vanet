@@ -1,0 +1,21 @@
+protocol minkm4(A,B)
+{
+    role A
+    {
+        fresh n: Nonce;
+        fresh p: Nonce;
+        send_1(A,B, {n}k(A,B));
+        send_2(A,B, {p}sk(A));
+        claim(A,Secret,n);
+        claim(A,Secret,p);
+        claim(A,Secret,B);
+    }
+    role B
+    {
+        var n: Nonce;
+        var p: Nonce;
+        recv_1(A,B,{n}k(A,B));
+        recv_2(A,B,{p}sk(A));
+        claim(B,Secret,p);
+    }
+}
