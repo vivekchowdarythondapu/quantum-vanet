@@ -1,0 +1,17 @@
+protocol probe3(A,B)
+{
+    role A
+    {
+        fresh x: Nonce;
+        send_1(A,B, {x}pk(B) );
+        recv_2(B,A, {x}pk(A) );
+        claim(A,Secret,x);
+    }
+    role B
+    {
+        var x: Nonce;
+        recv_1(A,B, {x}pk(B) );
+        send_2(B,A, {x}pk(B) );
+        claim(B,Secret,x);
+    }
+}

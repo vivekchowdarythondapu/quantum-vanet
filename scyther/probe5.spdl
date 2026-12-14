@@ -1,0 +1,14 @@
+protocol probe5(A,B)
+{
+    role A
+    {
+        fresh x: Nonce;
+        send_1(A,B, {x}k(A,B) );
+    }
+    role B
+    {
+        var x: Nonce;
+        recv_1(A,B, {x}k(A,B) );
+        claim(B,Secret,x);
+    }
+}

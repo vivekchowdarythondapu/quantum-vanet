@@ -43,6 +43,10 @@ PLOTS = True
 def fig_sign_vs_filesize(sizes: list[int] | None = None) -> tuple[list[int], list[float]]:
     sizes = sizes or [256, 1024, 4096, 16384, 65536, 131072]
     kp = keygen(n=16, identity="OBU-bench")
+    # warm-up: absorb one-time qiskit caching so the first size is
+    # not inflated relative to the rest
+    msg_to_bits(b"warmup", 16)
+    sign(kp, "warmup", hardened=False)
     times: list[float] = []
     for size in sizes:
         payload = b"A" * size
@@ -60,11 +64,14 @@ def fig_verify_vs_filesize(sizes: list[int] | None = None) -> tuple[list[int], l
     sizes = sizes or [256, 1024, 4096, 16384, 65536, 131072]
     kp = keygen(n=16, identity="OBU-bench")
     pub = kp.public
+    from qiskit.quantum_info import Statevector as _SV
+    _, wbits = msg_to_bits(b"warmup", 16)
+    warm = T(_SV.from_label(wbits), pub)
+    T_inverse(warm, pub)  # warm-up: absorb one-time qiskit caching
     times: list[float] = []
     for size in sizes:
         payload = b"A" * size
         _, bits = msg_to_bits(payload, 16)
-        from qiskit.quantum_info import Statevector as _SV
         s = T(_SV.from_label(bits), pub)
         samples = []
         for _ in range(5):
@@ -172,59 +179,45 @@ def _plot(bb: dict | None = None, mitm: dict | None = None):
     colors = {"Wang": "tab:blue", "Zhu": "tab:orange", "Yue": "tab:green",
               "Li": "tab:red", "Zhou": "tab:purple", "Proposed": "tab:cyan"}
 
-    # Fig 4 - sign cost vs file size: paper (Sunil) vs our project (Proposed)
+    # ------------------------------------------------------------------
+    # Comparison figures, styled after the base paper's Figs. 4-9.
+    # Naming convention (same as the base paper uses for its rivals):
+    #   "Sunil"     = the reference (base) paper's published numbers
+    #   "Proposed"  = our project's measured / recomputed results
+    #   "<name> et al." = the prior schemes, keeping their own names
+    # No internal titles: the LaTeX caption carries the figure name.
+    # ------------------------------------------------------------------
+
+    # Fig 4 (base Fig. 4 style): sign cost vs message size, line +
+    # markers, our implementation only (the head-to-head comparison
+    # with Sunil lives in Figs. 6 and 9, where the bases match)
     sizes, sign_t = fig_sign_vs_filesize()
     fig, ax = plt.subplots(figsize=(6, 4))
     ax.plot(sizes, sign_t, marker="o", color="tab:red",
-            label="Proposed (our run, simulator wall-clock)")
-    ax.axhline(PAPER_SIGN_MS, ls="--", color="tab:cyan",
-               label="Sunil (paper stated: 0.027 ms cost model)")
+            label="Proposed (ours)")
     ax.set_xscale("log"); ax.set_yscale("log")
     ax.set_xlabel("File size (bytes)")
     ax.set_ylabel("Sign generation cost (ms, log scale)")
-    ax.set_title("Fig. 4 - sign cost vs file size: Sunil (paper) vs Proposed (ours)")
     ax.legend(fontsize=8)
     fig.tight_layout(); fig.savefig(RESULTS / "fig4_sign_vs_filesize.png", dpi=150)
 
-    # Fig 5 - verify cost vs file size: paper (Sunil) vs our project (Proposed)
+    # Fig 5 (base Fig. 5 style): verify cost vs message size
     sizes, ver_t = fig_verify_vs_filesize()
     fig, ax = plt.subplots(figsize=(6, 4))
     ax.plot(sizes, ver_t, marker="o", color="tab:red",
-            label="Proposed (our run, simulator wall-clock)")
-    ax.axhline(PAPER_VERIFY_MS, ls="--", color="tab:cyan",
-               label="Sunil (paper stated: 0.026 ms cost model)")
+            label="Proposed (ours)")
     ax.set_xscale("log"); ax.set_yscale("log")
     ax.set_xlabel("File size (bytes)")
     ax.set_ylabel("Verification cost (ms, log scale)")
-    ax.set_title("Fig. 5 - verify cost vs file size: Sunil (paper) vs Proposed (ours)")
     ax.legend(fontsize=8)
     fig.tight_layout(); fig.savefig(RESULTS / "fig5_verify_vs_filesize.png", dpi=150)
 
-    # Fig 6 - computational overhead vs number of signers
-    # prior schemes keep their names; the paper's "Proposed" line is
-    # labelled Sunil, and our own OMNeT++ measurements appear as "Proposed"
-    curves = fig_overhead_vs_signers()
-    fig, ax = plt.subplots(figsize=(7, 4.5))
-    for s in SCHEMES[:-1]:
-        ax.plot(range(1, 101), curves[s], label=s, color=colors[s])
-    ax.plot(range(1, 201), [0.026 * n for n in range(1, 201)],
-            ls="--", color=colors["Proposed"],
-            label="Sunil (paper: 0.026 ms x n)")
-    ox, oy = zip(*OMNET_POINTS)
-    ax.plot(ox, oy, marker="D", ls="none", color="black", ms=7,
-            label="Proposed (our OMNeT++ run)")
-    ax.set_xlim(0, 205)
-    ax.set_xlabel("Number of signers (n)")
-    ax.set_ylabel("Aggregate validation cost (ms)")
-    ax.set_title("Fig. 6 - computational overhead: Sunil (paper) vs Proposed (ours)")
-    ax.legend(fontsize=8); fig.tight_layout()
-    fig.savefig(RESULTS / "fig6_overhead_variation.png", dpi=150)
-
-    # Fig 6b - grouped bars per scheme (research paper Fig. 6 style):
-    # sign / verify / total for every scheme; the proposed scheme appears
-    # twice - Sunil (the paper's printed values) and Proposed (our formulas)
+    # Fig 6 (base Fig. 6 style): grouped bars per scheme - sign
+    # generation / sign verification / total; the reference scheme
+    # appears twice: Sunil (its printed values) and Proposed (ours)
     from analysis.costs import sign_cost as _gsc, verify_cost as _gvc
-    groups = [s for s in SCHEMES[:-1]] + ["Sunil\n(paper)", "Proposed\n(ours)"]
+    groups = ([f"{s} et al." for s in SCHEMES[:-1]]
+              + ["Sunil\net al.", "Proposed\n(ours)"])
     signs = [_gsc(s) for s in SCHEMES[:-1]] + [PAPER_SIGN_MS, _gsc("Proposed")]
     verfs = [_gvc(s) for s in SCHEMES[:-1]] + [PAPER_VERIFY_MS, _gvc("Proposed")]
     totals = [a + b for a, b in zip(signs, verfs)]
@@ -239,55 +232,62 @@ def _plot(bb: dict | None = None, mitm: dict | None = None):
         ax.text(xi + w, t + 0.001, f"{t:.3f}", ha="center", fontsize=8)
     ax.set_xticks(x); ax.set_xticklabels(groups, fontsize=8)
     ax.set_ylabel("Computational cost (ms)")
-    ax.set_title("Fig. 6 - computational overhead: Sunil (paper) vs Proposed (ours)")
     ax.legend(fontsize=8); fig.tight_layout()
-    fig.savefig(RESULTS / "fig6b_overhead_bars.png", dpi=150)
+    fig.savefig(RESULTS / "fig6_overhead.png", dpi=150)
 
-    # Fig 7 - aggregate verification for 100 signers
-    # Sunil = the paper's value; Proposed = our value derived from the
-    # measured OMNeT++ slope (5.031 ms / 193.5 signers = 0.026 ms each)
-    agg100 = fig_aggregate_100()
-    slope = sum(t / n for n, t in OMNET_POINTS) / len(OMNET_POINTS)
-    labels = [s for s in SCHEMES[:-1]] + ["Sunil\n(paper)", "Proposed\n(ours)"]
-    values = [agg100[s] for s in SCHEMES[:-1]] + [agg100["Proposed"],
-                                                  slope * 100]
-    bar_colors = [colors[s] for s in SCHEMES[:-1]] + ["tab:cyan", "tab:red"]
-    fig, ax = plt.subplots(figsize=(6.5, 4))
-    ax.bar(labels, values, color=bar_colors)
-    for i, v in enumerate(values):
-        ax.text(i, v + 0.06, f"{v:.3f}", ha="center", fontsize=8)
-    ax.set_ylabel("Time (ms)")
-    ax.set_title("Fig. 7 - aggregate verification, 100 signers: "
-                 "Sunil (paper) vs Proposed (ours)")
-    fig.tight_layout()
-    fig.savefig(RESULTS / "fig7_aggregate_100.png", dpi=150)
-
-    # Fig 8 - communication overhead vs signature phases
-    # Sunil = the paper's line, Proposed = our project's recomputed values
-    # (identical to the paper - the markers land exactly on the line)
-    comm = fig_comm_overhead()
-    fig, ax = plt.subplots(figsize=(6, 4))
-    phases = list(range(1, 5))
+    # Fig 7 (base Fig. 7 style): running time vs number of signers,
+    # one line per scheme; Sunil = the paper's cost model, Proposed =
+    # our measured OMNeT++ points
+    # every scheme is drawn over the full 1-200 signer range: the cost
+    # formulas are linear in n, so the prior works extend into the
+    # right-hand side exactly (no measured points there for them, but
+    # the model curves are defined at any n)
+    curves = fig_overhead_vs_signers(200)
+    fig, ax = plt.subplots(figsize=(7, 4.5))
     for s in SCHEMES[:-1]:
-        ax.plot(phases, comm[s], marker="o", label=s, color=colors[s])
-    ax.plot(phases, comm["Proposed"], ls="--", color=colors["Proposed"],
-            label="Sunil (paper: 778 B x phases)")
-    ax.plot(phases, [COMM_BYTES["Proposed"] * p for p in phases],
-            marker="s", ls="none", color="black", ms=6,
-            label="Proposed (our project: 778 B - exact match)")
-    ax.set_xlabel("Number of signature phases")
-    ax.set_ylabel("Communication overhead (bytes)")
-    ax.set_title("Fig. 8 - communication overhead: Sunil (paper) vs Proposed (ours)")
+        ax.plot(range(1, 201), curves[s], label=f"{s} et al.",
+                color=colors[s])
+    ax.plot(range(1, 201), [0.026 * n for n in range(1, 201)],
+            ls="--", color="tab:cyan", label="Sunil et al.")
+    ox, oy = zip(*OMNET_POINTS)
+    ax.plot(ox, oy, marker="D", ls="none", color="black", ms=7,
+            label="Proposed (ours)")
+    ax.set_xlim(0, 205)
+    ax.set_xlabel("Number of signers")
+    ax.set_ylabel("Aggregate verification time (ms)")
     ax.legend(fontsize=8); fig.tight_layout()
-    fig.savefig(RESULTS / "fig8_comm_overhead.png", dpi=150)
+    fig.savefig(RESULTS / "fig7_aggregate100.png", dpi=150)
 
-    # Fig 9 - reduction %: Sunil = percentages as printed in the paper
-    # (computed from its stated 0.053 ms total); Proposed = our
-    # recomputation with the corrected total 0.050 ms - all five pairs
-    # differ because the base differs. With the paper's 0.053 base we
-    # reproduce four of five exactly and get 21.48% for Zhou (not 28.66%).
+    # Fig 8 (base Fig. 8 style): communication cost bars per scheme;
+    # Sunil (778 B as printed) and Proposed (778 B recomputed) sit
+    # side by side and match exactly
+    labels8 = ([f"{s} et al." for s in SCHEMES[:-1]]
+               + ["Sunil", "Proposed"])
+    values8 = ([COMM_BYTES[s] for s in SCHEMES[:-1]]
+               + [COMM_BYTES["Proposed"], COMM_BYTES["Proposed"]])
+    colors8 = ["tab:blue"] * len(SCHEMES[:-1]) + ["tab:cyan", "tab:red"]
+    x8 = np.arange(len(labels8))
+    fig, ax = plt.subplots(figsize=(6.5, 4))
+    ax.bar(x8, values8, color=colors8, width=0.6)
+    for xi, v in zip(x8, values8):
+        ax.text(xi, v + 45, str(v), ha="center", fontsize=8)
+    ax.set_xticks(x8)
+    ax.set_xticklabels(labels8, rotation=18, ha="right", fontsize=8)
+    ax.set_ylabel("Communication cost (bytes)")
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color="tab:blue", label="Prior schemes"),
+                       Patch(color="tab:cyan", label="Sunil et al."),
+                       Patch(color="tab:red", label="Proposed (ours)")],
+              fontsize=8)
+    fig.tight_layout(); fig.savefig(RESULTS / "fig8_comm_overhead.png", dpi=150)
+
+    # Fig 9 (base Fig. 9 style): reduction % per prior scheme - Sunil =
+    # percentages as printed in the paper; Proposed = our recomputation
+    # with the paper's own stated per-message costs (0.027 + 0.026 =
+    # 0.053 ms). Four of five reproduce exactly and Zhou comes out
+    # 21.48% instead of the printed 28.66% - the audit finding.
     from analysis.costs import sign_cost as _s, verify_cost as _v
-    proposed = _s("Proposed") + _v("Proposed")
+    proposed = PAPER_SIGN_MS + PAPER_VERIFY_MS
     pct = {}
     for s in SCHEMES[:-1]:
         total = _s(s) + _v(s)
@@ -297,18 +297,17 @@ def _plot(bb: dict | None = None, mitm: dict | None = None):
     width = 0.38
     fig, ax = plt.subplots(figsize=(6.5, 4))
     ax.bar(x - width / 2, [PAPER_PCT[s] for s in names], width,
-           color="tab:cyan", label="Sunil (paper printed)")
+           color="tab:cyan", label="Sunil et al.")
     ax.bar(x + width / 2, [pct[s] for s in names], width,
-           color="tab:red", label="Proposed (our recomputation)")
+           color="tab:red", label="Proposed (ours)")
     for i, s in enumerate(names):
         ax.text(i - width / 2, PAPER_PCT[s] + 0.6,
                 f"{PAPER_PCT[s]:.2f}", ha="center", fontsize=7)
         ax.text(i + width / 2, pct[s] + 0.6,
                 f"{pct[s]:.2f}", ha="center", fontsize=7)
-    ax.set_xticks(x); ax.set_xticklabels(names)
+    ax.set_xticks(x)
+    ax.set_xticklabels([f"{s} et al." for s in names])
     ax.set_ylabel("Reduction (%)")
-    ax.set_title("Fig. 9 - computational cost reduction: "
-                 "Sunil (paper) vs Proposed (ours)")
     ax.legend(fontsize=8)
     fig.tight_layout(); fig.savefig(RESULTS / "fig9_cost_reduction.png", dpi=150)
 

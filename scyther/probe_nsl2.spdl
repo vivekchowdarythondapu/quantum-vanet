@@ -1,0 +1,19 @@
+protocol nsl2(I,R)
+{
+    role I
+    {
+        fresh ni: Nonce;
+        var nr: Nonce;
+
+        send_1(I,R, {ni,I}pk(R) );
+        claim(I,Secret,ni);
+    }
+    role R
+    {
+        var ni: Nonce;
+        fresh nr: Nonce;
+
+        recv_1(I,R, {ni,I}pk(R) );
+        claim(R,Secret,ni);
+    }
+}

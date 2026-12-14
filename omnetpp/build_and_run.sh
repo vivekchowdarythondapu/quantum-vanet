@@ -7,7 +7,7 @@
 set -e
 
 OMNET="/c/Users/tonda/omnetpp-6.0.3/omnetpp-6.0.3"
-SRC="/c/Users/tonda/OneDrive/Documents/Default Project/omnetpp/vanet"
+SRC="/d/Projects/DefaultProject/omnetpp/vanet"
 BUILD="/c/Users/tonda/vanet-sim"      # space-free build dir (OMNeT++ dislikes spaces)
 CONFIG="${1:-Small}"
 

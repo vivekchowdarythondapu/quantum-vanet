@@ -1,0 +1,17 @@
+﻿# probe: does Scyther report Running claims?
+protocol p(A,B)
+{
+    role A
+    {
+        fresh na: Nonce;
+        send_1(A,B,na);
+        claim(A,Running,B,na);
+    }
+    role B
+    {
+        var na: Nonce;
+        recv_1(A,B,na);
+        claim(B,Running,A,na);
+        claim(B,Secret,na);
+    }
+}

@@ -1,0 +1,8 @@
+protocol probe4(A)
+{
+    role A
+    {
+        fresh x: Nonce;
+        claim(A,Secret,x);
+    }
+}

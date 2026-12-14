@@ -14,6 +14,12 @@ simple VanetNode
         bool hardened = default(false);     // attach the 8-qubit auth register
         int authBits = default(16);         // teleported: 2 classical bits/qubit
         double mobSpeed = default(40);      // visual car speed (display px/s)
+        // --- Level-1 SUMO mobility (pre-fed trace; display/data only) ---
+        // When sumoTraceFile is set, this OBU reads its own vehicle's real
+        // SUMO speed + position from the trace (Krauss car-following model)
+        // instead of driving a synthetic straight line. Radio and cost model
+        // are untouched, so Table 4 measurements do not change.
+        string sumoTraceFile = default("");  // path to sumo_trace.csv ("" = off)
         volatile double msgCount = default(0);
         @display("p=0,0");
     gates:
@@ -34,6 +40,9 @@ simple RSU
         double verifyTimePerSigner @unit(s) = default(0.026ms); // 2tq+2tu+tcmp
         bool hardened = default(false);     // forward auth registers too
         int authBitsPerSigner = default(16); // 8-qubit register: 2 bits/qubit
+        // Level-1 SUMO city: draw the real street map from this CSV
+        // ("" = the default synthetic 4-street grid)
+        string sumoStreetsFile = default("");
         @display("p=0,0");
     gates:
         input taKeyIn;

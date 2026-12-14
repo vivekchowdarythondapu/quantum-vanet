@@ -1,0 +1,13 @@
+<scyther>
+  <claimstatus>
+    <claimtype><const>Secret</const></claimtype>
+    <label><tuple><op1><const>mink2</const></op1><op2><const>A1</const></op2></tuple></label>
+    <protocol><const>mink2</const></protocol>
+    <role><var name="A" free="true" /></role>
+    <parameter><var name="n" free="true" /></parameter>
+    <failed>0</failed>
+    <count>1</count>
+    <states>3</states>
+    <complete />
+  </claimstatus>
+</scyther>

@@ -1,0 +1,27 @@
+protocol probe7(T,O,R)
+{
+    role T
+    {
+        fresh Kl: Nonce;
+        send_1(T,O, {Kl}k(T,O) );
+        recv_2(O,T, {ack}k(T,O) );
+        send_3(T,R, {Kl}k(T,R) );
+    }
+    role O
+    {
+        var Kl: Nonce;
+        fresh Nr: Nonce;
+        recv_1(T,O, {Kl}k(T,O) );
+        send_2(O,T, {ack}k(T,O) );
+        send_4(O,R, {Nr}Kl );
+        claim(O,Secret,Nr);
+    }
+    role R
+    {
+        var Kl: Nonce;
+        var Nr: Nonce;
+        recv_3(T,R, {Kl}k(T,R) );
+        recv_4(O,R, {Nr}Kl );
+        claim(R,Secret,Nr);
+    }
+}

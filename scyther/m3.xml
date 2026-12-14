@@ -1,0 +1,212 @@
+<scyther>
+  <claimstatus>
+    <claimtype><const>Secret</const></claimtype>
+    <label><tuple><op1><const>minkm3</const></op1><op2><const>A1</const></op2></tuple></label>
+    <protocol><const>minkm3</const></protocol>
+    <role><var name="A" free="true" /></role>
+    <parameter><var name="n" free="true" /></parameter>
+    <failed>0</failed>
+    <count>1</count>
+    <states>3</states>
+    <complete />
+  </claimstatus>
+  <state tracelength="3" id="1">
+    <broken>
+      <claim><const>Secret</const></claim>
+      <label><tuple><op1><const>minkm3</const></op1><op2><const>A2</const></op2></tuple></label>
+    </broken>
+    <system>
+      <commandline>
+        <arg>C:\Users\tonda\OneDrive\Documents\Default Project\scyther\scyther-w32-v1.3.0\Scyther\scyther-w32.exe</arg>
+        <arg>-r</arg>
+        <arg>2</arg>
+        <arg>-x</arg>
+        <arg>-o</arg>
+        <arg>m3.xml</arg>
+        <arg>m3.spdl</arg>
+      </commandline>
+      <match>0</match>
+      <initialknowledge>
+        <termlist>
+          <const>pk</const>
+          <const>Alice</const>
+          <const>Bob</const>
+          <const>Charlie</const>
+          <const>Dave</const>
+          <const>Eve</const>
+          <const>Simon</const>
+          <const>Pete</const>
+          <apply><function><const>sk</const></function><arg><const>Eve</const></arg></apply>
+          <apply><function><const>k</const></function><arg><tuple><op1><const>Alice</const></op1><op2><const>Eve</const></op2></tuple></arg></apply>
+          <apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply>
+          <apply><function><const>k</const></function><arg><tuple><op1><const>Charlie</const></op1><op2><const>Eve</const></op2></tuple></arg></apply>
+          <apply><function><const>k</const></function><arg><tuple><op1><const>Eve</const></op1><op2><const>Alice</const></op2></tuple></arg></apply>
+        </termlist>
+      </initialknowledge>
+      <inversekeys>
+      </inversekeys>
+      <inversekeyfunctions>
+        <keypair>
+          <const>sk</const>
+          <const>pk</const>
+        </keypair>
+      </inversekeyfunctions>
+      <protocol>
+        <name><const>minkm3</const></name>
+        <role>
+          <rolename>B</rolename>
+          <eventlist>
+            <event type="recv" index="0">
+              <label><tuple><op1><const>minkm3</const></op1><op2><const>1</const></op2></tuple></label>
+              <from><var name="A" free="true" /></from>
+              <to><var name="B" free="true" /></to>
+              <message><encrypt><op><var name="n" free="true" /></op><key><apply><function><const>k</const></function><arg><tuple><op1><var name="A" free="true" /></op1><op2><var name="B" free="true" /></op2></tuple></arg></apply></key></encrypt></message>
+            </event>
+          </eventlist>
+        </role>
+        <role>
+          <rolename>A</rolename>
+          <eventlist>
+            <event type="send" index="0">
+              <label><tuple><op1><const>minkm3</const></op1><op2><const>1</const></op2></tuple></label>
+              <from><var name="A" free="true" /></from>
+              <to><var name="B" free="true" /></to>
+              <message><encrypt><op><var name="n" free="true" /></op><key><apply><function><const>k</const></function><arg><tuple><op1><var name="A" free="true" /></op1><op2><var name="B" free="true" /></op2></tuple></arg></apply></key></encrypt></message>
+            </event>
+            <event type="claim" index="1">
+              <label><tuple><op1><const>minkm3</const></op1><op2><const>A1</const></op2></tuple></label>
+              <role><var name="A" free="true" /></role>
+              <type><const>Secret</const></type>
+              <argument><var name="n" free="true" /></argument>
+            </event>
+            <event type="claim" index="2">
+              <label><tuple><op1><const>minkm3</const></op1><op2><const>A2</const></op2></tuple></label>
+              <role><var name="A" free="true" /></role>
+              <type><const>Secret</const></type>
+              <argument><var name="B" free="true" /></argument>
+            </event>
+          </eventlist>
+        </role>
+      </protocol>
+      <untrusted>
+        <termlist>
+          <const>Eve</const>
+        </termlist>
+      </untrusted>
+    </system>
+    <variables>
+      <variable typeflaw="false" run="0">
+        <name>
+          <term>
+            <var name="BV#0" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Bob</const>
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+      <variable typeflaw="false" run="0">
+        <name>
+          <term>
+            <var name="AV#0" free="true" />
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </name>
+        <substitution>
+          <term>
+            <const>Alice</const>
+          </term>
+          <type>
+            <termlist>
+              <const>Agent</const>
+            </termlist>
+          </type>
+        </substitution>
+      </variable>
+    </variables>
+    <semitrace>
+      <run>
+        <runid>0</runid>
+        <protocol><const>minkm3</const></protocol>
+        <rolename>A</rolename>
+        <roleagents>
+          <role>
+            <rolename>A</rolename>
+            <agent><const>Alice</const></agent>
+          </role>
+          <role>
+            <rolename>B</rolename>
+            <agent><const>Bob</const></agent>
+          </role>
+        </roleagents>
+        <variables>
+        </variables>
+        <eventlist>
+          <event type="send" index="0">
+            <label><tuple><op1><const>minkm3</const></op1><op2><const>1</const></op2></tuple></label>
+            <from><const>Alice</const></from>
+            <to><const>Bob</const></to>
+            <message><encrypt><op><const>n#0</const></op><key><apply><function><const>k</const></function><arg><tuple><op1><const>Alice</const></op1><op2><const>Bob</const></op2></tuple></arg></apply></key></encrypt></message>
+          </event>
+          <event type="claim" index="1">
+            <label><tuple><op1><const>minkm3</const></op1><op2><const>A1</const></op2></tuple></label>
+            <role><const>Alice</const></role>
+            <type><const>Secret</const></type>
+            <argument><const>n#0</const></argument>
+          </event>
+          <event type="claim" index="2">
+            <label><tuple><op1><const>minkm3</const></op1><op2><const>A2</const></op2></tuple></label>
+            <role><const>Alice</const></role>
+            <type><const>Secret</const></type>
+            <argument><const>Bob</const></argument>
+              <follows>
+                <unbound />
+                <const>Bob</const>
+              </follows>
+          </event>
+        </eventlist>
+      </run>
+      <run>
+        <runid>1</runid>
+        <protocol intruder="true"><const> INTRUDER </const></protocol>
+        <rolename>I_M: Atomic message</rolename>
+        <roleagents>
+        </roleagents>
+        <variables>
+        </variables>
+        <eventlist>
+          <event type="send" index="0">
+            <message><tuple><op1><tuple><op1><tuple><op1><const>Charlie</const></op1><op2><tuple><op1><const>Eve</const></op1><op2><const>Dave</const></op2></tuple></op2></tuple></op1><op2><tuple><op1><const>pk</const></op1><op2><tuple><op1><const>Bob</const></op1><op2><const>Alice</const></op2></tuple></op2></tuple></op2></tuple></op1><op2><tuple><op1><tuple><op1><apply><function><const>k</const></function><arg><tuple><op1><const>Bob</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></op1><op2><tuple><op1><apply><function><const>k</const></function><arg><tuple><op1><const>Eve</const></op1><op2><const>Alice</const></op2></tuple></arg></apply></op1><op2><apply><function><const>k</const></function><arg><tuple><op1><const>Charlie</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></op2></tuple></op2></tuple></op1><op2><tuple><op1><tuple><op1><const>Pete</const></op1><op2><const>Simon</const></op2></tuple></op1><op2><tuple><op1><apply><function><const>k</const></function><arg><tuple><op1><const>Alice</const></op1><op2><const>Eve</const></op2></tuple></arg></apply></op1><op2><apply><function><const>sk</const></function><arg><const>Eve</const></arg></apply></op2></tuple></op2></tuple></op2></tuple></op2></tuple></message>
+          </event>
+        </eventlist>
+      </run>
+    </semitrace>
+  </state>
+  <claimstatus>
+    <claimtype><const>Secret</const></claimtype>
+    <label><tuple><op1><const>minkm3</const></op1><op2><const>A2</const></op2></tuple></label>
+    <protocol><const>minkm3</const></protocol>
+    <role><var name="A" free="true" /></role>
+    <parameter><var name="B" free="true" /></parameter>
+    <failed>1</failed>
+    <count>2</count>
+    <states>1</states>
+    <complete />
+  </claimstatus>
+</scyther>
